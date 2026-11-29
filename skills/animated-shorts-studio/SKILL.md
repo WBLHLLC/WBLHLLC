@@ -105,16 +105,19 @@ make an on-screen character lip-sync to the narration; the default `narrator` is
 python3 <skill-dir>/scripts/voice.py shorts/<slug>/episode.json shorts/<slug>/voice
 ```
 ElevenLabs if `ELEVENLABS_API_KEY` is set, else free Edge neural voices, else offline Piper.
-Shot length follows line length; re-run with `--only s3,s7` after editing lines.
+Shot length follows line length (+0.6 s padding per shot); re-run with `--only s3,s7` after
+editing lines. Budget about 2.4 spoken words per second of video in this mode (a 30 s skit ≈ 70
+words over ~9 lines); trim lines or set `voice.speed` (1.05–1.12) if it runs long.
 
 ## 6. Build `episode.json` v1
 Read `references/episode-format.md` (sets, props and prop animation, actions, camera shots/moves,
 lighting, palettes, transitions, shake, sfx, captions). Stage every phrase literally — props carry
-the jokes and the facts. Vary shot sizes (hook medium/close → wide reveal → two-shot → insert on
-the key object → reaction close-up → environment move for the payoff). Time reactions and impacts
-0–0.1 s *before* their word, using the word times in `voice/voice.json`. Use light for beats (day =
+the jokes and the facts. Check the visible-width table in episode-format.md before placing text
+props or a second character — the 9:16 frame is much narrower than it feels. Vary shot sizes (hook medium/close → wide reveal → two-shot → insert on
+the key object → reaction close-up → environment move for the payoff). Time reactions, impacts and sound
+effects with **word cues** (`"actionStart": "@burst"`) — they resolve to just before the word. Use light for beats (day =
 normal, golden = drama/decline, night/moody = mystery/explanation), `"transition": "flash"` on time
-jumps, `"musicStop": true` on the twist shot. Copy it to `v1/episode.json`.
+jumps, `"musicStop": true` on the twist shot. (Snapshot to `v1/episode.json` after the department pass below, so the snapshot matches the v1 sheet.)
 
 ## 7. Department pass (parallel agents)
 Each department improves *its own fields only*, so edits never fight. If you can spawn subagents,
@@ -145,8 +148,10 @@ what's limiting it). Show the user the sheet at v1 and before the final render �
 part no agent can supply.
 
 ## 9. Render, sound, QA
-Render with Bash `run_in_background` (full res runs ~3–8 frames/s on CPU — a 30 s short is a few
-minutes to ~15 min; tell the user):
+Render with Bash `run_in_background`. CPU rendering runs roughly 4–8 frames/s at `--scale 0.5` and
+1.5–3 frames/s at full res, so a 30 s short takes ~2–4 min as a preview and ~5–12 min full; tell the
+user. (`--shots s3,s5` with `--out` renders only those shots as a short clip — for checking, not
+patching; always do the final render with all shots.)
 ```bash
 node <skill-dir>/scripts/render.mjs --episode .../episode.json --voice .../voice/voice.json --out .../final/video.mp4
 python3 <skill-dir>/scripts/assemble.py .../final/video.mp4 .../final/timeline.json .../final/final.mp4 \
@@ -172,9 +177,16 @@ journey (v1 vs final sheets) is itself great "how I made this" content.
 - **Black frames / WebGL error**: render.mjs passes SwiftShader flags; set `CHROME_PATH` to a local
   Chrome/Chromium if Playwright's browser is missing.
 - **`three.js missing`**: run `npm install` in the skill directory (or `setup.sh`).
-- **Edge voices fail behind a proxy**: they use websockets; voice.py falls back to Piper.
+- **Edge voices fail** (TLS/proxy errors in sandboxes): voice.py drops Edge after the first failure
+  and uses Piper for the rest. Download extra Piper voices by naming them in `voice.cast`
+  (e.g. `en_US-lessac-medium`, `en_GB-alan-medium`); they auto-download.
+- **`Cannot find module 'playwright'`**: run `setup.sh` (installs it next to the skill) or
+  `npm i playwright && npx playwright install chromium` in the skill directory.
 - **"episode shots must match voice.json shots"**: audio-first mode — restore the shot ids from
   `phrases.md`, or re-run ingest_audio.py.
+- **Known limits**: characters can't hold props (place a small prop at hand height just in front of
+  them); `point` aims along the body (turn the character with `face` in degrees); profile two-shots
+  make faces small (angle the pair ~30° toward camera instead of facing each other fully).
 - **Something the engine can't express** (a new prop, set, or action): add it to
   `assets/engine/engine.js` — props in `buildProp`, sets in `buildSet`, actions in `actorPose`.
   Keep everything deterministic (`hash()`/`noise1()`, never `Math.random()`).

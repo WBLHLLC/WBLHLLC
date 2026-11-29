@@ -15,8 +15,9 @@ short list of what it changed and why, by shot id.
    tan skin reads as one blob). Outfit vs the set's dominant colour: different too. Give each
    character one signature colour and keep it across episodes.
 3. **One emotion per beat.** Pick the action that sells the line: `surprised` on reveals, `shrug`
-   on "so what?", `think` before a decision, `celebrate`/`sad` on payoffs. Time one-off actions
-   with `actionStart` to land on the key word (word timings are in `voice/voice.json`).
+   on "so what?", `think` before a decision, `celebrate`/`sad` on payoffs. Land them on the key
+   word with a word cue (`"actionStart": "@broke"`), and use `"actions": [...]` when a character
+   changes state mid-shot (thinking → celebrating).
 4. **Staging.** Speakers face each other in two-shots (`face: "<other id>"`), or the camera when
    addressing the viewer. Keep actors 1.2–2 m apart in two-shots. Don't put a character behind props.
 5. **Movement has purpose.** Walks enter/exit or cross to something; set `moveEnd` so they
@@ -25,7 +26,7 @@ short list of what it changed and why, by shot id.
 ## Lighting & art department
 **Owns:** `style`, and per shot `set`, `time`, `lighting`, `props`, `signText`, `screenText`, `posterText`.
 
-1. **Mood follows the story.** Setup in `day`/`interior-warm`; trouble in `moody` or `night`;
+1. **Mood follows the story.** Setup in `time: day` (or `time: interior` indoors); trouble in `lighting: {preset: moody}` or `time: night`;
    the payoff can return to `golden` for warmth. Changing light between beats is the cheapest way
    to show time passing or stakes rising.
 2. **Separation.** Characters must pop from backgrounds: if the palette's wall is close to an

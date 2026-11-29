@@ -67,6 +67,31 @@ const tlShots = episode.shots.map((s, i) => {
 const timeline = { fps, width: W, height: H, total: TRACK ? voice.duration : cursor, track: TRACK ? voice.track : null, shots: tlShots };
 const totalFrames = Math.ceil(timeline.total * fps);
 
+// ---- word cues: any time field may be "@word" (or "@word#2" for its 2nd occurrence, "@word+0.3" to offset) ----
+// resolves to shot-relative seconds, 0.05 s before the word is heard (reactions land just ahead of the word).
+const normW = (w) => String(w).toLowerCase().replace(/[^a-z0-9']/g, '');
+function cue(val, ts) {
+  if (typeof val !== 'string' || !val.startsWith('@')) return val;
+  const m = val.slice(1).match(/^([^#+-]+)(?:#(\d+))?([+-][\d.]+)?$/);
+  if (!m) throw new Error(`bad word cue "${val}" in shot ${ts.id}`);
+  const hits = ts.words.filter((w) => normW(w.w) === normW(m[1]));
+  const hit = hits[(Number(m[2] || 1)) - 1];
+  if (!hit) throw new Error(`word cue "${val}" not found in shot ${ts.id} (words: ${ts.words.map((w) => w.w).join(' ')})`);
+  return Math.max(0, hit.start + (ts.voiceOffset || 0) - 0.05 + Number(m[3] || 0));
+}
+for (const s of episode.shots) {
+  const ts = tlShots.find((x) => x.id === (s.id || `s${episode.shots.indexOf(s) + 1}`)); if (!ts) continue;
+  for (const a of s.actors || []) {
+    for (const k of ['actionStart', 'moveStart', 'moveEnd']) if (a[k] !== undefined) a[k] = cue(a[k], ts);
+    for (const x of a.actions || []) x.at = cue(x.at ?? 0, ts);
+  }
+  if (s.camera?.at !== undefined) s.camera.at = cue(s.camera.at, ts);
+  for (const k of s.shake || []) k.at = cue(k.at ?? 0, ts);
+  for (const f of s.sfx || []) f.at = cue(f.at ?? 0, ts);
+  for (const p of s.props || []) if (p.anim) { if (p.anim.start !== undefined) p.anim.start = cue(p.anim.start, ts); if (p.anim.end !== undefined) p.anim.end = cue(p.anim.end, ts); }
+  ts.sfx = s.sfx || []; ts.musicStop = !!s.musicStop; ts.shake = s.shake;
+}
+
 // ---- tiny static server for the engine page + three.js ----
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json' };
 const server = createServer((req, res) => {

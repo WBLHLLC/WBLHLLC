@@ -81,7 +81,7 @@ def main():
     sfx = np.zeros(N)
     if stop_at is not None and (a.music != "none"): sound.place(sfx, sound.sfx("sting"), stop_at)
     for s in tl["shots"]:
-        for fx in (by_id.get(s["id"], {}).get("sfx") or []):
+        for fx in (s.get("sfx") if "sfx" in s else by_id.get(s["id"], {}).get("sfx")) or []:  # timeline has word cues resolved
             clip = decode(fx["file"]) if fx.get("file") else sound.sfx(fx["name"])
             sound.place(sfx, clip * float(fx.get("gain", 1.0)), s["start"] + float(fx.get("at", 0)))
 

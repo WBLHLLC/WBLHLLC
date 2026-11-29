@@ -61,8 +61,8 @@ function textTexture(text, { bg = '#f4e3c1', fg = '#2b1d14', font = 'bold 120px 
   const fam = font.replace(/\d+px/, '');
   const lines = String(text).split('\n');
   do { g.font = fam.replace('bold', `bold ${size}px`); size -= 4; }
-  while (Math.max(...lines.map((l) => g.measureText(l).width)) > w * 0.88 && size > 20);
-  const lh = size * 1.15;
+  while ((Math.max(...lines.map((l) => g.measureText(l).width)) > w * 0.88 || lines.length * size * 1.15 > h * 0.84) && size > 16);
+  const lh = (size + 4) * 1.15;
   lines.forEach((l, i) => g.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * lh));
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   return t;
@@ -225,7 +225,7 @@ function buildProp(p) {
       const w = p.w || (p.type === 'newspaper' ? 1.4 : 2.4), h = p.h || (p.type === 'newspaper' ? 1.9 : 0.7);
       const opts = p.type === 'newspaper' ? { bg: '#efe6d2', fg: '#1d1a18', h: 1380, w: 1024, font: 'bold 150px "DejaVu Serif", serif' }
         : p.type === 'screen' ? { bg: '#14202b', fg: '#7fe0ff', border: '#0a0f14' } : { bg: p.bg || '#f4e3c1', fg: p.fg || '#2b1d14' };
-      const tex = textTexture(p.text || '', opts);
+      const tex = textTexture(p.text || '', { ...opts, w: 1024, h: Math.max(128, Math.min(2048, Math.round(1024 * h / w))), font: (opts.font || 'bold 160px "DejaVu Sans", Arial').replace(/\d+px/, '200px') });
       const board = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
       board.position.y = p.type === 'sign' ? 0 : h / 2; g.add(board);
       if (p.type !== 'sign') { const back = mesh(new THREE.BoxGeometry(w + 0.06, h + 0.06, 0.04), '#1d1a18', { shadow: true }); back.position.set(0, board.position.y, -0.03); g.add(back); }
@@ -447,7 +447,9 @@ export class Studio {
     const { obj, cfg } = entry.actors[id];
     const u = obj.userData; const seed = strHash(id);
     const from = cfg.pos || [0, 0, 0]; const to = cfg.to || from;
-    const action = cfg.action || 'idle';
+    // one action, or a sequence: "actions": [{"action": "idle", "at": 0}, {"action": "celebrate", "at": 1.3}]
+    let action = cfg.action || 'idle', actStart = cfg.actionStart ?? 0;
+    if (Array.isArray(cfg.actions)) for (const a of cfg.actions) if (t >= (a.at ?? 0)) { action = a.action; actStart = a.at ?? 0; }
     const moveStart = cfg.moveStart ?? 0, moveEnd = cfg.moveEnd ?? dur;
     const mt = clamp((t - moveStart) / Math.max(0.01, moveEnd - moveStart), 0, 1);
     const walking = action === 'walk' || action === 'run';
@@ -474,17 +476,17 @@ export class Studio {
       u.armL.rotation.x = -Math.sin(ph) * amp * 0.8; u.armR.rotation.x = Math.sin(ph) * amp * 0.8;
       u.body.position.y = Math.abs(Math.cos(ph)) * 0.05; u.body.rotation.x = action === 'run' ? 0.15 : 0.04;
     }
-    const at = t - (cfg.actionStart ?? 0); const p = clamp(at / 0.35, 0, 1);
-    switch (action) {
+    const at = t - actStart; const p = clamp(at / 0.35, 0, 1); const pk = easeOut(p);
+    if (at >= 0) switch (action) {
       case 'wave': u.armR.rotation.z = lerp(-0.12, -2.6, easeOut(p)); u.armR.rotation.x = Math.sin(at * 9) * 0.35 * p; break;
       case 'point': u.armR.rotation.x = lerp(0, -1.5, easeOut(p)); u.armR.rotation.z = -0.2; break;
       case 'shrug': { const s = Math.sin(clamp(at / 0.9, 0, 1) * Math.PI); u.armL.rotation.z = 0.12 + s * 0.9; u.armR.rotation.z = -0.12 - s * 0.9; u.armL.rotation.x = u.armR.rotation.x = -s * 0.6; u.head.rotation.z += s * 0.2; break; }
       case 'jump': { const j = Math.max(0, Math.sin(clamp(at / 0.6, 0, 1) * Math.PI)); u.body.position.y += j * 0.55; u.armL.rotation.z = 0.12 + j * 2.4; u.armR.rotation.z = -0.12 - j * 2.4; break; }
       case 'surprised': { const s = easeOut(p); u.body.position.y += Math.sin(clamp(at / 0.3, 0, 1) * Math.PI) * 0.15; u.armL.rotation.z = 0.12 + s * 0.7; u.armR.rotation.z = -0.12 - s * 0.7; u.armL.rotation.x = u.armR.rotation.x = -s * 2.1; u.body.rotation.x = -0.08 * s; u.head.rotation.x = -0.15 * s; break; }
-      case 'sit': { u.legL.rotation.x = u.legR.rotation.x = -1.5; u.body.position.y = -u.legLen * 0.55; break; }
-      case 'think': { u.armR.rotation.x = -1.75; u.armR.rotation.z = 0.55; u.armR.rotation.y = -0.4; u.head.rotation.z = 0.12; u.head.rotation.x = -0.08; break; }
-      case 'celebrate': { const b = Math.abs(Math.sin(at * 6)); u.armL.rotation.z = 2.6; u.armR.rotation.z = -2.6; u.body.position.y += b * 0.15; break; }
-      case 'sad': { u.head.rotation.x = 0.2; u.body.rotation.x = 0.1; u.armL.rotation.z = 0.05; u.armR.rotation.z = -0.05; break; }
+      case 'sit': { u.legL.rotation.x = u.legR.rotation.x = -1.5 * pk; u.body.position.y = -u.legLen * 0.55 * pk; break; }
+      case 'think': { u.armR.rotation.x = -1.75 * pk; u.armR.rotation.z = lerp(-0.12, 0.55, pk); u.armR.rotation.y = -0.4 * pk; u.head.rotation.z += 0.12 * pk; u.head.rotation.x = -0.08 * pk; break; }
+      case 'celebrate': { const b = Math.abs(Math.sin(at * 6)); u.armL.rotation.z = lerp(0.12, 2.6, pk); u.armR.rotation.z = lerp(-0.12, -2.6, pk); u.body.position.y += b * 0.15 * pk; break; }
+      case 'sad': { u.head.rotation.x = 0.2 * pk; u.body.rotation.x = 0.1 * pk; u.armL.rotation.z = lerp(0.12, 0.05, pk); u.armR.rotation.z = lerp(-0.12, -0.05, pk); break; }
       default: break;
     }
     // talking: mouth follows the voice envelope; gentle gestures

@@ -151,7 +151,7 @@ def main():
         if sp and sp not in speakers: speakers.append(sp)
 
     order = [a.engine] if a.engine != "auto" else (["elevenlabs"] if os.environ.get("ELEVENLABS_API_KEY") else []) + ["edge", "piper", "silent"]
-    result, used = {"shots": dict(prev.get("shots", {}))}, set()
+    result, used, dead = {"shots": dict(prev.get("shots", {}))}, set(), set()
     for i, s in enumerate(ep["shots"]):
         sid = s.get("id", f"s{i+1}"); line = s.get("line")
         if not line or not line.get("text"): continue
@@ -159,7 +159,7 @@ def main():
         text, sp = line["text"], line.get("speaker", "narrator")
         slot = speakers.index(sp) if sp in speakers else 0
         err = None
-        for eng in order:
+        for eng in [e for e in order if e not in dead]:
             try:
                 voice = (cast_cfg.get(sp, {}) or {}).get(eng) or DEFAULT_CAST.get(eng, [""])[slot % 5]
                 wav = out / f"{sid}.wav"
@@ -180,8 +180,8 @@ def main():
                 result["shots"][sid] = {"file": str(wav.resolve()), "duration": round(dur, 3), "envelope": env,
                                         "words": words or estimate_words(text, dur), "engine": eng, "voice": voice}
                 used.add(eng); break
-            except Exception as e:  # fall through to the next engine
-                err = e; print(f"  [{sid}] {eng} failed: {str(e)[:160]}", file=sys.stderr)
+            except Exception as e:  # fall through to the next engine, and stop retrying it for later lines
+                err = e; dead.add(eng); print(f"  [{sid}] {eng} failed, skipping it from now on: {str(e)[:160]}", file=sys.stderr)
         else:
             raise SystemExit(f"no voice engine worked for {sid}: {err}")
         print(f"  {sid} ({sp}) {result['shots'][sid]['engine']}: {result['shots'][sid]['duration']:.2f}s", file=sys.stderr)
