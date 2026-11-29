@@ -1,0 +1,9 @@
+{
+  "name": "animated-shorts-studio",
+  "private": true,
+  "type": "module",
+  "description": "Render engine for the animated-shorts-studio skill",
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}
