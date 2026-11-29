@@ -153,32 +153,36 @@ export function buildCharacter(spec = {}) {
   }
   if (s.glasses) {
     for (const x of [-1, 1]) {
-      const r = mesh(new THREE.TorusGeometry(headR * 0.2, headR * 0.03, 8, 20), '#15110f', { shadow: false, flat: true });
+      const r = mesh(new THREE.TorusGeometry(headR * 0.21, headR * 0.05, 8, 20), '#15110f', { shadow: false, flat: true });
       r.position.set(x * headR * 0.34, headR * 0.15, headR * 0.97); head.add(r);
     }
   }
   // hair / hats
-  const hairCap = mesh(new THREE.SphereGeometry(headR * 1.03, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.42), s.hair, { outline: OUT });
+  const hairCap = mesh(new THREE.SphereGeometry(headR * 1.03, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.42), s.hair, { outline: OUT, shadow: false });
   hairCap.rotation.x = -0.25; head.add(hairCap);
+  if (s.hairStyle === 'bun') { const b = mesh(new THREE.SphereGeometry(headR * 0.38, 18, 14), s.hair, { outline: OUT, shadow: false }); b.position.set(0, headR * 0.95, -headR * 0.35); head.add(b); }
+  else if (s.hairStyle === 'ponytail') { const t = mesh(new THREE.CapsuleGeometry(headR * 0.18, headR * 0.8, 4, 10), s.hair, { outline: OUT, shadow: false }); t.position.set(0, headR * 0.1, -headR * 1.05); t.rotation.x = 0.35; head.add(t); }
+  else if (s.hairStyle === 'puffs') { for (const x of [-1, 1]) { const b = mesh(new THREE.SphereGeometry(headR * 0.36, 16, 12), s.hair, { outline: OUT, shadow: false }); b.position.set(x * headR * 0.85, headR * 0.7, -headR * 0.1); head.add(b); } }
+  else if (s.hairStyle === 'long') { const l = mesh(new THREE.SphereGeometry(headR * 1.08, 24, 16, Math.PI * 0.6, Math.PI * 0.8, Math.PI * 0.15, Math.PI * 0.6), s.hair, { outline: OUT, shadow: false }); l.scale.y = 1.35; l.position.y = -headR * 0.15; head.add(l); }
   if (s.hat === 'fedora' || s.hat === 'tophat' || s.hat === 'bowler') {
-    const brim = mesh(new THREE.CylinderGeometry(headR * 1.45, headR * 1.45, headR * 0.07, 28), s.hatColor, { outline: OUT });
+    const brim = mesh(new THREE.CylinderGeometry(headR * 1.45, headR * 1.45, headR * 0.07, 28), s.hatColor, { outline: OUT, shadow: false });
     brim.position.y = headR * 0.72; head.add(brim);
     const crownH = s.hat === 'tophat' ? headR * 1.2 : headR * 0.62;
     const crown = s.hat === 'bowler'
-      ? mesh(new THREE.SphereGeometry(headR * 0.95, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), s.hatColor, { outline: OUT })
-      : mesh(new THREE.CylinderGeometry(headR * 0.85, headR * 0.95, crownH, 24), s.hatColor, { outline: OUT });
+      ? mesh(new THREE.SphereGeometry(headR * 0.95, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), s.hatColor, { outline: OUT, shadow: false })
+      : mesh(new THREE.CylinderGeometry(headR * 0.85, headR * 0.95, crownH, 24), s.hatColor, { outline: OUT, shadow: false });
     crown.position.y = headR * 0.74 + (s.hat === 'bowler' ? 0 : crownH / 2); head.add(crown);
     const band = mesh(new THREE.CylinderGeometry(headR * 0.96, headR * 0.96, headR * 0.12, 24), '#1d1a18', { shadow: false });
     band.position.y = headR * 0.83; head.add(band);
   } else if (s.hat === 'cap') {
-    const c = mesh(new THREE.SphereGeometry(headR * 1.06, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.42), s.hatColor, { outline: OUT });
+    const c = mesh(new THREE.SphereGeometry(headR * 1.06, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.42), s.hatColor, { outline: OUT, shadow: false });
     c.position.y = headR * 0.16; head.add(c);
-    const bill = mesh(new THREE.CylinderGeometry(headR * 0.7, headR * 0.7, headR * 0.06, 20, 1, false, -Math.PI / 2, Math.PI), s.hatColor, { outline: OUT });
+    const bill = mesh(new THREE.CylinderGeometry(headR * 0.7, headR * 0.7, headR * 0.06, 20, 1, false, -Math.PI / 2, Math.PI), s.hatColor, { outline: OUT, shadow: false });
     bill.position.set(0, headR * 0.5, headR * 0.95); bill.rotation.x = 0.18; bill.scale.z = 1.3; head.add(bill);
   } else if (s.hat === 'beanie') {
-    const c = mesh(new THREE.SphereGeometry(headR * 1.08, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.4), s.hatColor, { outline: OUT });
+    const c = mesh(new THREE.SphereGeometry(headR * 1.08, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.4), s.hatColor, { outline: OUT, shadow: false });
     c.position.y = headR * 0.3; c.scale.y = 1.1; head.add(c);
-    const pom = mesh(new THREE.SphereGeometry(headR * 0.22, 12, 10), '#f2efe6', { outline: OUT });
+    const pom = mesh(new THREE.SphereGeometry(headR * 0.22, 12, 10), '#f2efe6', { outline: OUT, shadow: false });
     pom.position.y = headR * 1.48; head.add(pom);
   }
 
@@ -486,6 +490,7 @@ export class Studio {
       case 'sit': { u.legL.rotation.x = u.legR.rotation.x = -1.5 * pk; u.body.position.y = -u.legLen * 0.55 * pk; break; }
       case 'think': { u.armR.rotation.x = -1.75 * pk; u.armR.rotation.z = lerp(-0.12, 0.55, pk); u.armR.rotation.y = -0.4 * pk; u.head.rotation.z += 0.12 * pk; u.head.rotation.x = -0.08 * pk; break; }
       case 'celebrate': { const b = Math.abs(Math.sin(at * 6)); u.armL.rotation.z = lerp(0.12, 2.6, pk); u.armR.rotation.z = lerp(-0.12, -2.6, pk); u.body.position.y += b * 0.15 * pk; break; }
+      case 'facepalm': { u.armR.rotation.x = -2.35 * pk; u.armR.rotation.z = lerp(-0.12, 0.3, pk); u.head.rotation.x = 0.25 * pk; u.body.rotation.x = 0.06 * pk; break; }
       case 'sad': { u.head.rotation.x = 0.2 * pk; u.body.rotation.x = 0.1 * pk; u.armL.rotation.z = lerp(0.12, 0.05, pk); u.armR.rotation.z = lerp(-0.12, -0.05, pk); break; }
       default: break;
     }

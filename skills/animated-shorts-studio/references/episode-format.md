@@ -79,6 +79,7 @@ Reuse across episodes so the channel looks consistent: copy its fields into each
 | `height` | 0.7–1.3 | silhouette differentiator #2 (kids ≈ 0.75) |
 | `headSize` | 0.8–1.3 | bigger = cuter/younger |
 | `mustache`, `beard`, `glasses`, `blush` | booleans | |
+| `hairStyle` | `short` (default) `bun` `ponytail` `puffs` `long` | silhouette differentiator #3 — siblings in the same uniform need it |
 
 ## Shot
 
@@ -128,7 +129,7 @@ Reuse across episodes so the channel looks consistent: copy its fields into each
 ```
 
 Actions: `idle` `talk` `walk` `run` `wave` `point` `shrug` `jump` `surprised` `sit` `think`
-`celebrate` `sad`. The **speaker's mouth always follows their voice**, whatever the action, and
+`facepalm` `celebrate` `sad`. The **speaker's mouth always follows their voice**, whatever the action, and
 everyone blinks and breathes. Only the shot's `line.speaker` lip-syncs.
 
 ### Props
