@@ -22,6 +22,21 @@ Hooks and thumbnails open the door; what's behind the door earns the share.
 5. **Button (last 2–4 s)** — a punchline, callback or question that makes people comment.
    End *on* the button; no outro.
 
+## Format A — the narrated true story (one narrator, 20–45 s)
+The format that most reliably travels: one strange-but-true story told by a single warm narrator.
+- Hook: the absurd fact as a flat statement ("A man sold the same tower twice.").
+- Setting in one line with a concrete detail (a year, a city, a number).
+- Escalation: each beat bigger; others doubt or mock; one exaggeration joke.
+- Pivot: "But here's the strange part…" — the mechanism, often with an everyday analogy.
+- Twist: short and ironic, the last words. No outro, no "like and subscribe".
+Fact-check every claim you present as true before offering it; if it's folklore, say "legend says".
+Example premise built in testing (all original staging): the 1919 Boston molasses flood — hook
+"a wave of molasses flooded Boston", twist "the neighborhood still smelled sweet".
+
+## Format B — the character skit (2–3 voices, 30–45 s)
+Recurring characters talk on screen with lip-sync; better for comedy, lessons and relatable bits.
+Use the beat sheet above, one line per shot, and the generated-voice path.
+
 ## Writing lines
 - One line per shot, ≤ 14 words, written for the ear. Short words. Contractions.
 - Put the key word at the end of the line, where captions and emphasis land.

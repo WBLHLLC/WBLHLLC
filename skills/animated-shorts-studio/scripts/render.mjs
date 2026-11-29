@@ -38,22 +38,34 @@ function estimateWords(text, dur) { // fallback word timings when the TTS gave n
   return ws.map((w, i) => { const d = (weights[i] / sum) * dur; const o = { w: w.replace(/^["'(]+|["')]+$/g, ''), start: t, end: t + d * 0.92 }; t += d; return o; });
 }
 let cursor = 0;
+const TRACK = voice.mode === 'track'; // audio-first: the user's voiceover sets every shot's timing
+if (TRACK) {
+  const ids = episode.shots.map((s, i) => s.id || `s${i + 1}`);
+  const missing = Object.keys(voice.shots).filter((id) => !ids.includes(id));
+  const extra = ids.filter((id) => !voice.shots[id]);
+  if (missing.length || extra.length) {
+    console.error(`episode shots must match voice.json shots in audio-first mode. missing in episode: [${missing}] not in voice: [${extra}]`);
+    process.exit(1);
+  }
+  episode.shots.sort((x, y) => voice.shots[x.id].start - voice.shots[y.id].start);
+}
 const tlShots = episode.shots.map((s, i) => {
   const id = s.id || `s${i + 1}`;
   const v = voice.shots?.[id];
   const text = s.line?.text;
   const estDur = text ? text.split(/\s+/).length / 2.6 : 0;
   const speechDur = v?.duration ?? estDur;
-  const duration = Number(s.duration || (text ? speechDur + LEAD + TAIL : 2.0));
+  const duration = TRACK ? v.duration : Number(s.duration || (text ? speechDur + LEAD + TAIL : 2.0));
   const entry = {
-    id, start: cursor, duration, speaker: s.line?.speaker, title: s.title, titleY: s.titleY,
-    voiceOffset: LEAD, audio: v?.file || null, envelope: v?.envelope || null,
+    id, start: TRACK ? v.start : cursor, duration, speaker: s.line?.speaker || (TRACK ? voice.speaker : undefined), title: s.title, titleY: s.titleY,
+    transition: s.transition, shake: s.shake, musicStop: s.musicStop,
+    voiceOffset: TRACK ? 0 : LEAD, audio: TRACK ? null : (v?.file || null), envelope: v?.envelope || null,
     words: v?.words?.length ? v.words : (text ? estimateWords(text, speechDur) : []),
   };
-  cursor += duration; return entry;
+  cursor = TRACK ? v.end : cursor + duration; return entry;
 });
-const timeline = { fps, width: W, height: H, total: cursor, shots: tlShots };
-const totalFrames = Math.ceil(cursor * fps);
+const timeline = { fps, width: W, height: H, total: TRACK ? voice.duration : cursor, track: TRACK ? voice.track : null, shots: tlShots };
+const totalFrames = Math.ceil(timeline.total * fps);
 
 // ---- tiny static server for the engine page + three.js ----
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json' };
@@ -121,6 +133,6 @@ if (args.stills) {
   const tlPath = join(dirname(resolve(out)), 'timeline.json');
   writeFileSync(tlPath, JSON.stringify({ ...timeline, shots: tlShots.map(({ envelope, ...rest }) => rest) }, null, 1));
   process.stderr.write('\n');
-  console.log(JSON.stringify({ video: out, timeline: tlPath, frames, seconds_long: +cursor.toFixed(2), render_seconds: (Date.now() - t0) / 1000 }));
+  console.log(JSON.stringify({ video: out, timeline: tlPath, frames, seconds_long: +timeline.total.toFixed(2), render_seconds: (Date.now() - t0) / 1000 }));
 }
 await browser.close(); server.close();

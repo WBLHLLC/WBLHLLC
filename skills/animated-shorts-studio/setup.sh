@@ -7,5 +7,7 @@ command -v ffmpeg >/dev/null || { echo "ffmpeg is required (mac: brew install ff
 [ -d node_modules/three ] || npm install --silent
 node -e "require('playwright')" 2>/dev/null || { npm install --silent playwright && npx playwright install chromium; }
 python3 -c "import edge_tts" 2>/dev/null || pip install -q edge-tts || true
+python3 -c "import numpy" 2>/dev/null || pip install -q numpy
+python3 -c "import faster_whisper" 2>/dev/null || pip install -q faster-whisper || echo "(optional) faster-whisper not installed: give a --script when ingesting audio"
 command -v piper >/dev/null || pip install -q piper-tts || true
 echo "animated-shorts-studio ready"

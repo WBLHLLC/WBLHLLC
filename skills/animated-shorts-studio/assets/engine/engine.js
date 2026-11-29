@@ -176,10 +176,10 @@ export function buildCharacter(spec = {}) {
     const bill = mesh(new THREE.CylinderGeometry(headR * 0.7, headR * 0.7, headR * 0.06, 20, 1, false, -Math.PI / 2, Math.PI), s.hatColor, { outline: OUT });
     bill.position.set(0, headR * 0.5, headR * 0.95); bill.rotation.x = 0.18; bill.scale.z = 1.3; head.add(bill);
   } else if (s.hat === 'beanie') {
-    const c = mesh(new THREE.SphereGeometry(headR * 1.08, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), s.hatColor, { outline: OUT });
-    c.position.y = headR * 0.1; c.scale.y = 1.15; head.add(c);
+    const c = mesh(new THREE.SphereGeometry(headR * 1.08, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.4), s.hatColor, { outline: OUT });
+    c.position.y = headR * 0.3; c.scale.y = 1.1; head.add(c);
     const pom = mesh(new THREE.SphereGeometry(headR * 0.22, 12, 10), '#f2efe6', { outline: OUT });
-    pom.position.y = headR * 1.3; head.add(pom);
+    pom.position.y = headR * 1.48; head.add(pom);
   }
 
   root.userData = { body, head, armL, armR, legL, legR: legR_, mouth, eyes, torso, spec: s, legLen, headY: head.position.y };
@@ -229,6 +229,13 @@ function buildProp(p) {
       const board = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
       board.position.y = p.type === 'sign' ? 0 : h / 2; g.add(board);
       if (p.type !== 'sign') { const back = mesh(new THREE.BoxGeometry(w + 0.06, h + 0.06, 0.04), '#1d1a18', { shadow: true }); back.position.set(0, board.position.y, -0.03); g.add(back); }
+      break;
+    }
+    case 'cylinder': { const cy = mesh(new THREE.CylinderGeometry(p.r || 0.5, p.r || 0.5, p.h || 1, 28), c || '#999999', { outline: 0.02 }); cy.position.y = (p.h || 1) / 2; g.add(cy); break; }
+    case 'sphere': { const sp = mesh(new THREE.SphereGeometry(p.r || 0.5, 24, 16), c || '#999999', { outline: 0.03 }); sp.position.y = p.r || 0.5; g.add(sp); break; }
+    case 'wave': { // a rolling blob of liquid: elongated stretched spheres
+      const w = p.w || 8, h = p.h || 2;
+      for (let i = 0; i < 6; i++) { const b = mesh(new THREE.SphereGeometry(1, 20, 14), c || '#5a3214', { outline: 0.02 }); b.scale.set(w / 5, h * (0.7 + hash(i) * 0.5), 1.4); b.position.set((i - 2.5) * w / 6, h * 0.35, (hash(i + 3) - 0.5) * 0.8); g.add(b); }
       break;
     }
     case 'box': default: {
@@ -304,6 +311,7 @@ function buildSet(shot, ctx) {
     const pr = buildProp(p); const [x = 0, y = 0, z = 0] = p.pos || [];
     pr.position.set(x, y, z); pr.rotation.y = THREE.MathUtils.degToRad(p.rot || 0); if (p.scale) pr.scale.setScalar(p.scale);
     g.add(pr);
+    if (p.anim) ctx.animProps.push({ obj: pr, p });
   }
   return g;
 }
@@ -422,7 +430,7 @@ export class Studio {
     const shot = this.ep.shots[si];
     const scene = new THREE.Scene();
     const preset = shot.lighting?.preset || ({ night: 'night', golden: 'golden', interior: 'interior-warm' }[shot.time]) || (['room', 'office', 'kitchen'].includes(shot.set) ? 'interior-warm' : 'day');
-    const ctx = { palette: this.palette, episode: this.ep, lightPreset: preset };
+    const ctx = { palette: this.palette, episode: this.ep, lightPreset: preset, animProps: [] };
     scene.add(buildSet(shot, ctx));
     const actors = {};
     for (const a of shot.actors || []) {
@@ -430,7 +438,7 @@ export class Studio {
       const c = buildCharacter(spec); scene.add(c); actors[a.id] = { obj: c, cfg: a };
     }
     const light = buildLights(scene, preset, shot.lighting?.overrides);
-    const entry = { scene, actors, light, shot };
+    const entry = { scene, actors, light, shot, animProps: ctx.animProps };
     this.cache.set(si, entry);
     return entry;
   }
@@ -528,6 +536,10 @@ export class Studio {
     // handheld: subtle smooth noise, on by default at low strength (feels alive)
     const hh = cam.handheld ?? (cam.move === 'handheld' ? 1 : 0.25);
     if (hh > 0) { pos.x += noise1(t * 0.9, 1) * 0.035 * hh * dist; pos.y += noise1(t * 1.1, 2) * 0.025 * hh * dist; tgt.x += noise1(t * 0.7, 3) * 0.02 * hh * dist; }
+    for (const k of entry.shot.shake || []) { // impact kick: ~7 frames of decaying shake
+      const dt = t - (k.at ?? 0);
+      if (dt >= 0 && dt < 0.25) { const d = (1 - dt / 0.25) * 0.06 * (k.amount ?? 1) * Math.max(1, dist * 0.4); pos.x += Math.sin(dt * 95) * d; pos.y += Math.cos(dt * 120) * d * 0.7; }
+    }
     if (cam.shot === 'over-shoulder' && cam.over && entry.actors[cam.over]) {
       const o = entry.actors[cam.over].obj.position; const dir = new THREE.Vector3().subVectors(o, tgt).setY(0).normalize();
       pos.copy(o).addScaledVector(dir, 1.1); pos.y = 1.6; pos.x += 0.45;
@@ -549,6 +561,16 @@ export class Studio {
     this.placeCamera(entry, lt, ts.duration); // camera first so 'face: camera' uses this frame's camera
     for (const id of Object.keys(entry.actors)) this.actorPose(entry, id, lt, ts.duration, id === speaker ? env : 0);
     this.placeCamera(entry, lt, ts.duration);
+    for (const { obj, p } of entry.animProps) { // prop tweens: move / turn / grow, plus optional bob and spin
+      const an = p.anim; const k = (an.ease === 'linear' ? (x) => x : an.ease === 'out' ? easeOut : ease)(clamp((lt - (an.start ?? 0)) / Math.max(0.01, (an.end ?? ts.duration) - (an.start ?? 0)), 0, 1));
+      const from = p.pos || [0, 0, 0], to = an.to || from;
+      obj.position.set(lerp(from[0], to[0], k), lerp(from[1] || 0, to[1] || 0, k), lerp(from[2], to[2], k));
+      if (an.bob) obj.position.y += Math.sin(lt * 6) * an.bob;
+      obj.rotation.y = THREE.MathUtils.degToRad(lerp(p.rot || 0, an.rotTo ?? (p.rot || 0), k) + (an.spin || 0) * lt);
+      if (an.tiltTo !== undefined) obj.rotation.z = THREE.MathUtils.degToRad(lerp(0, an.tiltTo, k));
+      const s0 = p.scale ?? 1, s1 = an.scaleTo ?? s0; const sc = lerp(s0, s1, k);
+      if (Array.isArray(an.scaleAxes)) obj.scale.set(an.scaleAxes[0] ? sc : s0, an.scaleAxes[1] ? sc : s0, an.scaleAxes[2] ? sc : s0); else obj.scale.setScalar(sc);
+    }
     this.renderer.render(entry.scene, this.camera);
     // composite: 3D frame + grade + grain + vignette + captions
     const g = this.out; const W = this.W, H = this.H;
@@ -559,6 +581,7 @@ export class Studio {
       if (!this.grainTile) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const d = x.createImageData(128, 128); for (let i = 0; i < d.data.length; i += 4) { const v = hash(i * 0.37) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); this.grainTile = g.createPattern(c, 'repeat'); }
       g.save(); g.globalAlpha = this.grain; g.globalCompositeOperation = 'overlay'; g.translate((frame * 37) % 128, (frame * 53) % 128); g.fillStyle = this.grainTile; g.fillRect(-128, -128, W + 256, H + 256); g.restore();
     }
+    if (ts.transition === 'flash' && lt < 0.2) { g.fillStyle = `rgba(255,255,255,${1 - lt / 0.2})`; g.fillRect(0, 0, W, H); } // time jump
     // fades at very start / end of the episode
     const fadeA = Math.max(clamp(1 - t / 0.3, 0, 1), clamp(1 - (this.tl.total - t) / 0.4, 0, 1));
     if (fadeA > 0) { g.fillStyle = `rgba(0,0,0,${fadeA})`; g.fillRect(0, 0, W, H); }

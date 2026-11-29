@@ -61,7 +61,10 @@ A complete working example lives in `examples/episode.json`.
   "actors": [ { ...actor... } ],
   "props":  [ { ...prop... } ],
   "camera": { ...camera... },
-  "sfx": [ { "file": "/abs/whoosh.wav", "at": 0.0, "volume": 0.8 } ]   // mixed by assemble.py --episode
+  "transition": "flash",              // white flash at the cut — use on time jumps
+  "shake": [ { "at": 2.17, "amount": 1.5 } ],   // camera kick on impacts (seconds within the shot)
+  "musicStop": true,                  // the twist: music cuts to a low drone + sting here
+  "sfx": [ { "name": "crash", "at": 2.15, "gain": 1.0 }, { "file": "/abs/door.wav", "at": 0.4 } ]
 }
 ```
 
@@ -93,6 +96,21 @@ everyone blinks and breathes. Only the shot's `line.speaker` lip-syncs.
 | `crate`, `tree`, `lamp`, `car`, `bench`, `table` | `color` |
 | `sign`, `poster`, `newspaper`, `screen` | `text` (use `\n` for lines), `w`, `h`, `bg`, `fg` |
 | `box` | `w`, `h`, `d`, `color` — a generic block for anything else |
+| `cylinder`, `sphere` | `r`, `h`, `color` — tanks, towers, boulders, balls |
+| `wave` | `w`, `h`, `color` — a rolling blob of liquid (floods, slime, crowds of anything) |
+
+**Prop animation** — any prop can move, turn, grow, bob and spin during its shot:
+```jsonc
+{ "type": "wave", "pos": [-14, 0, 0.5], "w": 10, "h": 3, "color": "#5a3214",
+  "anim": { "to": [4, 0, 0.5], "start": 0.2, "end": 3.6,   // seconds within the shot
+            "ease": "linear",                               // inout (default) | out | linear
+            "rotTo": 160, "spin": 90,                       // degrees; spin = degrees per second
+            "tiltTo": 18,                                   // roll in degrees (toppling things)
+            "scaleTo": 4.6, "scaleAxes": [0, 1, 0],         // grow (here: only upward)
+            "bob": 0.15 } }                                 // floating bob in metres
+```
+Use it for set pieces: a tank tipping (`tiltTo`), a wave rising (`scaleTo` on y) then rolling
+(`to`), debris swept along (`to` + `spin` + `bob`), a sign dropping in (`pos` high → `to` low, `ease: "out"`).
 
 Text props are the cheapest storytelling device you have: a newspaper headline, a price on a
 screen, a sign on a door. Use them for the payoff.
@@ -117,6 +135,8 @@ screen, a sign on a door. Use them for the payoff.
 ```
 
 ## Timeline rules
+- **Audio-first mode** (voice.json written by ingest_audio.py): every shot's start and length come
+  from the voiceover; `duration` is ignored and shot ids must match `voice/phrases.md`.
 - Shots play back to back with hard cuts; the episode fades in from and out to black.
 - Shot length = voice length + 0.25 s lead + 0.35 s tail unless `duration` is set. Silent shots
   default to 2 s — give them a `duration`.

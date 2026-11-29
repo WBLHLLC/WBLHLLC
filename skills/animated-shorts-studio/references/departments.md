@@ -49,5 +49,10 @@ short list of what it changed and why, by shot id.
 4. **Caption-safe framing.** Captions sit at ~70 % of frame height and titles at ~16 %. Faces
    should be in the band from 25 % to 60 % of height. Close-ups: `closeup` is head and shoulders;
    use `extreme` only for single-word reactions.
-5. **The 180° rule.** In a conversation, keep the camera on one side of the line between the two
+5. **Nothing static for long.** Every hold should creep (handheld ≥ 0.2, or a slow push/orbit).
+   Add `shake` on impacts, `transition: "flash"` on time jumps, and a push-in on the twist.
+6. **Vertical-frame math.** A 9:16 frame is narrow: at 4 m with a 35 mm lens you see only about
+   ±1 m left/right. Stage characters in depth (different z) rather than side by side, keep
+   foreground props more than ~2 m from the camera, and never park the camera inside a set piece.
+7. **The 180° rule.** In a conversation, keep the camera on one side of the line between the two
    characters (keep `angle` signs consistent across the exchange).
