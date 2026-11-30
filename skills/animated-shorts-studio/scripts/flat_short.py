@@ -82,13 +82,14 @@ HOSTS = {  # default presenter per place (the channel can fix one in short.json 
     "forest": {"coat": "#6b8f4e", "shirt": "#f1e4c8", "hairStyle": "short", "hat": "explorer"}, "desert": {"coat": "#c9a46a", "hairStyle": "short", "hat": "explorer"},
     "city": {"coat": "#2f4b7c", "shirt": "#ffffff", "hairStyle": "short", "pocket": False}, "farm": {"coat": "#4f7fbf", "hairStyle": "short", "hat": "cap", "hatColor": "#d94f3d"},
 }
+TEMPLATES = {"title", "host", "closeup", "icon", "versus", "bigtext", "stamp"}
 VS_WORDS = r"\b(vs|versus|instead|but|before|after|than|becomes|turns into|into|not|rather)\b"
 NUM_WORDS = r"\b(\d[\d,.]*|hundred|thousand|million|billion|trillion|twice|half|double|triple|percent)\b"
 
 
 def run(cmd, **kw):
     r = subprocess.run(cmd, capture_output=True, text=True, **kw)
-    if r.returncode != 0: sys.exit(f"failed: {' '.join(map(str, cmd))}\n{r.stderr[-1500:]}")
+    if r.returncode != 0: raise RuntimeError(f"failed: {' '.join(map(str, cmd))}\n{r.stderr[-1500:]}")  # main() turns it into a clean exit
     return r.stdout
 
 
@@ -100,7 +101,11 @@ def find_icon(words, exclude=()):
     best = None
     for w in words:
         k = re.sub(r"[^\w]", "", w.lower())
-        for cand in (k, k[:-1] if k.endswith("s") else k, k[:-2] if k.endswith("es") else k, k[:-3] if k.endswith("ing") else k):
+        cands = [k]
+        if k.endswith("s"): cands.append(k[:-1])
+        if k.endswith("es"): cands.append(k[:-2])
+        # no "-ing" stripping: staring -> star, bearing -> bear. Add verb forms to short.json "icons" instead.
+        for cand in cands:
             if cand in ICONS and ICONS[cand] not in exclude and (best is None or len(cand) > len(best)): best = cand
     return ICONS[best] if best else None
 
@@ -116,7 +121,8 @@ def label_for(words, n=2):
 
 def storyboard(short, voice):
     seed = int(short.get("seed", 1)); topic = (short.get("topic") or short.get("title") or "").lower()
-    place = short.get("place") or next((p for p, kws in PLACE_BY_TOPIC if any(k in topic for k in kws.split())), "lab")
+    topic_words = set(re.findall(r"\w+", topic))  # whole words: "research" must not match "sea"
+    place = short.get("place") or next((p for p, kws in PLACE_BY_TOPIC if topic_words & set(kws.split())), "lab")
     art = dict(ARTS[seed % len(ARTS)]); art.update({"place": place, "ink": "#141824", "grain": 0.06}); art.update(short.get("art", {}))
     host = {"skin": "#f3d3b5", "hair": "#2b1d14", **HOSTS.get(place, HOSTS["lab"]), **short.get("host", {})}
     ICONS.update({k.lower(): v for k, v in short.get("icons", {}).items()})
@@ -127,12 +133,12 @@ def storyboard(short, voice):
         icon = find_icon(words); tpl = None; extra = {}
         if i == 0: tpl = "title"; icon = hero or icon
         elif i == len(ids) - 1: icon = icon or hero; tpl = "stamp" if icon else "bigtext"; extra["stamp"] = label_for(words, 1) or "WOW"
-        elif re.search(VS_WORDS, low) and last != "versus":
-            m = re.search(VS_WORDS, low); left, right = text[:m.start()].split(), text[m.end():].split()
+        elif re.search(VS_WORDS, text, re.I) and last != "versus":
+            m = re.search(VS_WORDS, text, re.I); left, right = text[:m.start()].split(), text[m.end():].split()
             if content_words(left) and content_words(right):
                 tpl = "versus"; extra = {"left": label_for(left, 2) or "BEFORE", "right": label_for(right, 2) or "AFTER",
                                          "icon": find_icon(left) or icon or "❓", "icon2": find_icon(right, exclude=(find_icon(left),)) or icon or "✨"}
-        if not tpl and re.search(NUM_WORDS, low) and last != "bigtext": tpl = "bigtext"
+        if not tpl and re.search(NUM_WORDS, text, re.I) and last != "bigtext" and len(words) <= 14: tpl = "bigtext"
         if not tpl:
             for _ in range(6):
                 c = cycle[ci % len(cycle)]; ci += 1
@@ -145,16 +151,22 @@ def storyboard(short, voice):
         shot["sfx"] = [{"name": {"title": "whoosh", "versus": "swish", "stamp": "thunk", "bigtext": "pop", "icon": "pop"}.get(tpl, "whoosh"), "at": 0.0, "gain": 0.8}]
         if tpl == "versus": shot["sfx"].append({"name": "pop", "at": round(v["duration"] * 0.27, 2), "gain": 0.7})
         if tpl == "stamp": shot["sfx"] = [{"name": "thunk", "at": round(min(0.6, v["duration"] * 0.4), 2), "gain": 0.9}]
-        shot.update(short.get("shots", {}).get(sid, {}))  # Claude's overrides win
+        ov = short.get("shots", {}).get(sid, {})
+        if ov.get("template") and ov["template"] not in TEMPLATES:
+            print(f"  warning: {sid} template '{ov['template']}' unknown (use {', '.join(sorted(TEMPLATES))}); kept '{tpl}'", file=sys.stderr)
+            ov = {k: x for k, x in ov.items() if k != "template"}
+        shot.update(ov)  # Claude's overrides win
         shots.append(shot); last = shot["template"]
-    if shots and short.get("musicStop", True): shots[-1]["musicStop"] = True
+    unknown = sorted(set(short.get("shots", {})) - set(ids))
+    if unknown: print(f"  warning: overrides for {', '.join(unknown)} ignored: this narration has shots s1-s{len(ids)} (see storyboard.txt)", file=sys.stderr)
+    if len(shots) > 1 and short.get("musicStop", True): shots[-1]["musicStop"] = True
     return {"title": short.get("title", ""), "fps": voice.get("fps", 30), "total": voice["duration"], "track": voice["track"],
             "captions": short.get("captions", True), "art": art, "host": host, "shots": shots}
 
 
 def make_voice(short, out, engine):
     import voice as V
-    text = short["script"].strip(); vc = short.get("voice", {}); speed = float(vc.get("speed", 1.05))
+    text = short.get("script", "").strip(); vc = short.get("voice", {}); speed = float(vc.get("speed", 1.05))
     order = ["elevenlabs", "edge", "piper"] if engine == "auto" else [engine]
     for eng in order:
         try:
@@ -179,15 +191,25 @@ def main():
     ap.add_argument("--from-board", action="store_true", help="re-render from an edited out/board.json")
     ap.add_argument("--min-shot", default="1.4"); ap.add_argument("--max-shot", default="3.0")
     a = ap.parse_args()
+    try: build(a)
+    except RuntimeError as e: sys.exit(str(e))
+
+
+def build(a):
     short = json.loads(Path(a.short).read_text()); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    if not a.from_board and not a.voiceover and not short.get("script", "").strip():
+        raise RuntimeError("short.json has no \"script\": write the narration (or pass --voiceover with your own recording)")
     board_p = out / "board.json"
     if not a.from_board:
-        (out / "script.txt").write_text(short["script"].strip() + "\n")
-        if a.voiceover: track = out / ("voiceover" + Path(a.voiceover).suffix); shutil.copy(a.voiceover, track); eng = "user voiceover"
+        (out / "script.txt").write_text(short.get("script", "").strip() + "\n")
+        if a.voiceover:
+            track = out / ("voiceover" + Path(a.voiceover).suffix); eng = "user voiceover"
+            if not (track.exists() and track.resolve() == Path(a.voiceover).resolve()): shutil.copy(a.voiceover, track)
         else: track, eng = make_voice(short, out, a.engine)
         run([sys.executable, str(HERE / "ingest_audio.py"), str(track), str(out / "voice"), "--script", str(out / "script.txt"),
              "--min-shot", a.min_shot, "--max-shot", a.max_shot])
         voice = json.loads((out / "voice" / "voice.json").read_text())
+        if not voice.get("shots"): raise RuntimeError("no speech found in the voice track, so there is nothing to cut to (is it silent or music only?)")
         board = storyboard(short, voice); board["voiceEngine"] = eng
         board_p.write_text(json.dumps(board, ensure_ascii=False, indent=1))
     board = json.loads(board_p.read_text())
@@ -200,7 +222,7 @@ def main():
     run(node + ["--out", str(out / "video.mp4")])
     mix = run([sys.executable, str(HERE / "assemble.py"), str(out / "video.mp4"), str(out / "timeline.json"), str(out / "final.mp4"),
                "--episode", str(board_p), "--music", short.get("music", "mystery")])
-    words = len(short["script"].split())
+    words = len(short.get("script", "").split())
     print(json.dumps({"video": str(out / "final.mp4"), "contact_sheet": sheet, "seconds": round(board["total"], 1), "words": words,
                       "shots": len(board["shots"]), "place": board["art"]["place"], "voice": board.get("voiceEngine")}))
     print(mix.strip().splitlines()[-1] if mix.strip() else "", file=sys.stderr)

@@ -24,13 +24,13 @@ export class Flat {
   }
 
   // ---------- primitives ----------
-  label(text, x, y, size, t, { color, rot = -3, align = 'center', maxW = 900 } = {}) {
+  label(text, x, y, size, t, { color, rot = -3, align = 'center', maxW = 900, maxH = 620 } = {}) {
     if (!text) return; const g = this.g; const p = backOut(t / 0.35);
     if (p <= 0) return;
     g.save(); g.translate(x, y); g.rotate((rot * Math.PI) / 180); g.scale(p, p);
     let s = size; g.font = `${s}px ${HAND}`;
     const lines = String(text).toUpperCase().split('\n');
-    while (Math.max(...lines.map((l) => g.measureText(l).width)) > maxW && s > 40) { s -= 4; g.font = `${s}px ${HAND}`; }
+    while ((Math.max(...lines.map((l) => g.measureText(l).width)) > maxW || lines.length * s * 1.02 > maxH) && s > 40) { s -= 4; g.font = `${s}px ${HAND}`; }
     g.textAlign = align; g.textBaseline = 'middle'; g.lineJoin = 'round';
     lines.forEach((l, i) => {
       const ly = (i - (lines.length - 1) / 2) * s * 1.02;
@@ -115,7 +115,8 @@ export class Flat {
     if (parts === 'bubbles') { g.strokeStyle = 'rgba(200,240,255,0.6)'; g.lineWidth = 4; for (let i = 0; i < 26; i++) { const x = hash(i) * DW + Math.sin(t * 2 + i) * 12; const y = DH - ((t * (50 + hash(i + 1) * 70) + hash(i + 2) * DH) % DH); g.beginPath(); g.arc(x, y, 6 + hash(i + 3) * 12, 0, Math.PI * 2); g.stroke(); } }
     if (parts === 'stars') for (let i = 0; i < 90; i++) { g.globalAlpha = 0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i)); g.fillStyle = '#fff'; g.fillRect(hash(i) * DW, hash(i + 7) * DH * gy, 4, 4); }
     if (parts === 'dust' || parts === 'heat') { g.fillStyle = 'rgba(255,255,255,0.5)'; for (let i = 0; i < 30; i++) { g.beginPath(); g.arc((hash(i) * DW + t * 25 * (1 + hash(i + 4))) % DW, hash(i + 9) * DH * 0.8, 3, 0, Math.PI * 2); g.fill(); } }
-    if (parts === 'leaves' || parts === 'clouds') { g.globalAlpha = 0.9; g.font = `120px ${EMOJI}`; for (let i = 0; i < 3; i++) g.fillText('☁️', ((hash(i) * DW + t * 30 * (i + 1)) % (DW + 300)) - 150, 200 + i * 170); }
+    if (parts === 'clouds' || parts === 'leaves') { g.globalAlpha = 0.9; g.font = `120px ${EMOJI}`; for (let i = 0; i < 3; i++) g.fillText('☁️', ((hash(i) * DW + t * 30 * (i + 1)) % (DW + 300)) - 150, 200 + i * 170); }
+    if (parts === 'leaves') { g.globalAlpha = 1; g.font = `56px ${EMOJI}`; for (let i = 0; i < 8; i++) { const y = ((t * (60 + hash(i + 40) * 50) + hash(i + 41) * DH) % (DH * gy)); g.save(); g.translate(hash(i + 42) * DW + Math.sin(t * 1.5 + i) * 40, y); g.rotate(t + i); g.fillText('🍃', 0, 0); g.restore(); } }
     g.restore();
     for (let i = 0; i < (swimmers || []).length * 2; i++) { const e = swimmers[i % swimmers.length]; const sp = 90 + hash(i + seed) * 80; const x = ((hash(i + 11) * DW + t * sp) % (DW + 200)) - 100; this.icon(e, x, 250 + hash(i + 5 + seed) * 700, 70, 1, { bob: 0.6, shadow: false }); }
     // decor on the ground, left and right of the presenter
@@ -178,7 +179,7 @@ export class Flat {
     const txt = chunk.map((w) => w.w.toUpperCase());
     const space = size * 0.3; let total = txt.reduce((s, w) => s + g.measureText(w).width, 0) + space * (txt.length - 1);
     while (total > 940 && size > 50) { size -= 4; g.font = `${size}px ${BOLD}`; total = txt.reduce((s, w) => s + g.measureText(w).width, 0) + space * (txt.length - 1); }
-    const cy = this.b.captionY || (this.groundY && this.groundY < 1 ? this.groundY + 0.07 : 0.76);
+    const cy = this.b.captionY || Math.min(0.86, this.groundY && this.groundY < 1 ? this.groundY + 0.07 : 0.76); // bottom ~14% is under the Shorts UI
     g.save(); g.translate(DW / 2, DH * cy); g.scale(lerp(0.85, 1, p), lerp(0.85, 1, p));
     let x = -total / 2; g.textBaseline = 'middle'; g.lineJoin = 'round';
     txt.forEach((w, i) => {
@@ -261,7 +262,9 @@ export class Flat {
 
   renderFrame(frame) {
     const t = frame / this.fps; const shots = this.b.shots;
-    let i = shots.findIndex((s) => t >= s.start && t < s.start + s.duration); if (i < 0) i = shots.length - 1;
+    // the shot is the last one that has started by this frame (compared in whole frames, so rounding
+    // in start/duration can never make a cut land a frame late)
+    let i = 0; for (let j = 0; j < shots.length; j++) if (Math.round(shots[j].start * this.fps) <= frame) i = j;
     const s = shots[i]; const lt = t - s.start; const g = this.g;
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, this.c.width, this.c.height);
     // cut style: a short zoom punch on every cut, plus a slow push through the shot
