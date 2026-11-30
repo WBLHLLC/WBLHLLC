@@ -1,0 +1,23 @@
+{
+ "title": "The Food That Never Goes Bad",
+ "topic": "history ancient egypt food",
+ "seed": 2,
+ "music": "mystery",
+ "script": "There is one food that can outlive you by three thousand years. Archaeologists opened ancient Egyptian tombs and found jars of honey. And it was still good to eat. Most food rots because tiny germs feed on the water inside it. But honey is almost no water and mostly sugar. So instead of feeding germs, it pulls the water right out of them. Bees even add an enzyme that makes a little hydrogen peroxide. That is a natural disinfectant. Sealed in a jar, honey just waits. So the oldest snack in your kitchen might be older than your house.",
+ "hero": "🍯",
+ "icons": {
+  "honey": "🍯",
+  "tomb": "⚱️",
+  "tombs": "⚱️",
+  "egyptian": "🏺",
+  "archaeologists": "⛏️",
+  "enzyme": "🧪",
+  "peroxide": "🧴",
+  "disinfectant": "🧼",
+  "jar": "🫙",
+  "snack": "🍯",
+  "kitchen": "🍯",
+  "food": "🍯",
+  "sealed": "🫙"
+ }
+}

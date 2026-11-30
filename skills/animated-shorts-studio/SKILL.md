@@ -1,6 +1,6 @@
 ---
 name: animated-shorts-studio
-description: Make original 3D animated vertical shorts (YouTube Shorts, TikTok, Reels) end to end with code — 10 story ideas, the narration script, a cast of cartoon characters, sets, lighting, camera moves, lip-sync, word-highlighted captions, music and sound effects — rendered to a 1080x1920 MP4. Works audio-first (animate to a voiceover the user recorded, e.g. in ElevenLabs, without re-timing it) or generates the voices itself. Uses department agents (story, character, lighting, camera) and an independent critic, and improves each episode version by version instead of shipping the first draft. Use this whenever the user wants to make an animated short, cartoon story, animated history/true-story video, AI animation, faceless animated channel content, or says things like "make me an animation", "animate my voiceover", "turn this script into a cartoon", "give me video ideas for an animated short", even if they don't say "skill" or "3D".
+description: Make original 3D animated vertical shorts (YouTube Shorts, TikTok, Reels) end to end with code — 10 story ideas, the narration script, a cast of cartoon characters, sets, lighting, camera moves, lip-sync, word-highlighted captions, music and sound effects — rendered to a 1080x1920 MP4. Also has a fast lane: flat 2D explainer Shorts (presenter, sticker icons, versus splits, hand-lettered labels, word captions) made by one background command from a short script, for daily volume. Works audio-first (animate to a voiceover the user recorded, e.g. in ElevenLabs, without re-timing it) or generates the voices itself. Uses department agents (story, character, lighting, camera) and an independent critic, and improves each episode version by version instead of shipping the first draft. Use this whenever the user wants to make an animated short, cartoon story, animated history/true-story video, AI animation, faceless animated channel content, or says things like "make me an animation", "animate my voiceover", "turn this script into a cartoon", "give me video ideas for an animated short", even if they don't say "skill" or "3D".
 ---
 
 # Animated Shorts Studio
@@ -33,6 +33,38 @@ user voices it (ElevenLabs or free) → upload → Claude animates to the untouc
   "legend says".
 - The user's own voiceover is never edited or re-timed — the picture is timed to it.
 - Keep the user informed with a task list; show them a contact sheet before any long render.
+
+## Two looks — ask which one (or pick from the request)
+| | **3D ink episode** (§1–10 below) | **Flat explainer** (fast lane, next section) |
+|---|---|---|
+| Looks like | toon 3D world, characters act a story | 2D presenter + sticker icons, VS splits, big text, stamps |
+| Best for | stories with characters and places (history, skits, business stories) | facts, animals, science, "did you know", lists |
+| Claude's work | writes episode.json, department + critic loop | writes a ~15-line short.json, reviews a 12-line storyboard |
+| Time | 20–60 min per Short | ~5–15 min, mostly unattended |
+
+## Fast lane: flat explainer Shorts (learned from a "free Claude Code Shorts kit" tutorial, Nov 2026)
+The lesson: keep Claude's context light by letting a local engine do the heavy lifting. Claude only picks
+the idea and writes the script; `flat_short.py` voices it, times every word, cuts shots at the pauses
+(1.4–3 s each, ~20 shots per 45 s), storyboards each shot automatically (template, label, emoji icon),
+picks a seeded art direction (place + colours, so no two Shorts look the same), renders, and mixes.
+1. Ideas → 10 numbered, like §2 (fact-check anything presented as true). Length default **45 s ≈ 120–130 words**.
+2. Write `shorts/<slug>/short.json` (format in the header of `scripts/flat_short.py`): title, topic or
+   `place` (ocean lab space forest city desert history home sky farm), `seed`, `script`, `hero` emoji, and
+   5–10 topic `icons` (keyword → emoji) so the storyboard picks the right pictures.
+3. Storyboard check (cheap): `python3 <skill-dir>/scripts/flat_short.py short.json out --stills-only --scale 0.5`
+   then read only `out/storyboard.txt` (one line per shot) and glance at `out/stills/contact_sheet.jpg`.
+   Fix weak shots with `"shots": {"s4": {"template": "versus", "left": "...", "right": "...", "icon": "…"}}`
+   in short.json and re-run (templates: title host closeup icon versus bigtext stamp).
+4. Render in the background (Bash `run_in_background`):
+   `python3 <skill-dir>/scripts/flat_short.py short.json out [--voiceover user.mp3]` → `out/final.mp4`.
+   Use `--from-board` after hand-editing `out/board.json` to skip the voice step. Don't read board.json
+   into context; it holds per-frame data.
+5. Deliver as in §10 (upload.md, thumbnail frame).
+Voices: ElevenLabs if `ELEVENLABS_API_KEY` is set, else free Edge voices, else offline Piper. The user's
+own voiceover is used untouched. Volume tip from the tutorial: the free voices and local rendering have
+no daily cap; batch several Shorts by running several short.json files one after another.
+Don't route Claude Code through third-party "free model" gateways to save money: they see every prompt
+and file, and one shown in the tutorial left a hidden setting that capped Claude's context at 105K.
 
 ## 0. Setup (once per machine)
 ```bash

@@ -7,3 +7,5 @@
   `animated-shorts-studio` skill in `skills/animated-shorts-studio/` (run its `setup.sh` once).
   Default look is "ink": outlines on everything, painted textures, depth of field, layered
   backgrounds. Use the `old-town` palette + `plaza` set for history stories.
+  For quick fact/explainer Shorts (daily volume), use the skill's flat 2D fast lane:
+  `scripts/flat_short.py short.json out` (one command; keep Claude's context light).
