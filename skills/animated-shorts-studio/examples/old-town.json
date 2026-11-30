@@ -1,0 +1,135 @@
+{
+  "title": "Old-town look test (plaza + old-town palette, no captions)",
+  "captions": false,
+  "style": {
+    "palette": "old-town",
+    "grain": 0.03,
+    "vignette": 0.3
+  },
+  "characters": {
+    "con": {
+      "skin": "#f1d2b4",
+      "outfit": "#24407a",
+      "pants": "#1f2433",
+      "hat": "tophat",
+      "hatColor": "#1b2238",
+      "mustache": true,
+      "build": "slim",
+      "height": 1.05
+    },
+    "d1": {
+      "skin": "#e9c09a",
+      "outfit": "#c98a2c",
+      "pants": "#3a2f28",
+      "hat": "bowler",
+      "hatColor": "#5a3a24",
+      "build": "broad"
+    },
+    "d2": {
+      "skin": "#d9a679",
+      "outfit": "#7a2a3a",
+      "pants": "#2a2a30",
+      "hat": "bowler",
+      "hatColor": "#1d1a18"
+    }
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "set": "plaza",
+      "duration": 2,
+      "signText": "GRAND HOTEL",
+      "actors": [
+        {
+          "id": "con",
+          "pos": [
+            1.4,
+            0,
+            3
+          ],
+          "face": 20
+        },
+        {
+          "id": "d1",
+          "pos": [
+            -0.4,
+            0,
+            2.2
+          ],
+          "face": 10
+        },
+        {
+          "id": "d2",
+          "pos": [
+            -1.8,
+            0,
+            3.2
+          ],
+          "face": 30
+        }
+      ],
+      "camera": {
+        "shot": "wide",
+        "target": [
+          0,
+          3,
+          0
+        ],
+        "low": true
+      }
+    },
+    {
+      "id": "s2",
+      "set": "plaza",
+      "duration": 2,
+      "signText": "GRAND HOTEL",
+      "actors": [
+        {
+          "id": "con",
+          "pos": [
+            0.5,
+            0,
+            3
+          ],
+          "face": "camera",
+          "action": "point"
+        },
+        {
+          "id": "d1",
+          "pos": [
+            -0.6,
+            0,
+            2.2
+          ],
+          "face": 30
+        }
+      ],
+      "camera": {
+        "shot": "medium",
+        "target": "con"
+      }
+    },
+    {
+      "id": "s3",
+      "set": "street",
+      "duration": 2,
+      "time": "golden",
+      "actors": [
+        {
+          "id": "d2",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "face": "camera",
+          "action": "surprised"
+        }
+      ],
+      "camera": {
+        "shot": "closeup",
+        "target": "d2"
+      }
+    }
+  ]
+}

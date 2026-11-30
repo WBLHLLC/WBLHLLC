@@ -14,6 +14,16 @@ people find worth sharing, and that comes from iteration and originality, not fr
 a prompt produces.** Version 1 is always rough; the job is to get it to its best version with an
 honest critic in the loop, and to keep the cast, world and voice the channel's own.
 
+## What the look is (learned from a viral "Claude-only cartoon" tutorial, Nov 2026)
+Channels in this format get millions of views with a simple, consistent look: toon-shaded 3D worlds,
+thick dark ink outlines on *everything* (not just characters), painted textures with dark seams
+(cobblestones, clapboard, shutters), soft depth of field behind the subject, layered backgrounds
+(hills, trees, clouds) and fog that melts into the sky. The engine's default `"look": "ink"` does all
+of this; see "The ink look" in `references/episode-format.md` to tune it. For history stories use the
+`old-town` palette and the `plaza` set (cobbled square + grand building with a named sign). The
+workflow that made those videos is the one below: pick from 10 fact-checked ideas → 20–30 s script →
+user voices it (ElevenLabs or free) → upload → Claude animates to the untouched voice → MP4.
+
 ## Ground rules
 - Stories, characters and shots are original. If the user asks for "a short like <channel>", take
   the *format* (short story, simple characters, punchy narration) and give it an original cast and
@@ -40,7 +50,8 @@ available, plain text if not) **"Where are we starting from?"**
 - **Need ideas** → §2.
 
 Also ask, if not already clear: target length (default 20–30 s; 30–45 s and 45–60 s allowed —
-over 60 s loses the Shorts shelf), channel niche, and captions on/off (default on).
+over 60 s loses the Shorts shelf), channel niche, and captions on/off (default on for Shorts
+retention; the pure-cartoon style uses none, with only diegetic text such as signs, so offer both).
 If a `channel.json` exists (recurring cast, palette, caption style, voice cast), reuse it so every
 episode looks like the same channel.
 

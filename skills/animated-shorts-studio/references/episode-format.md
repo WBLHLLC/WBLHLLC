@@ -32,7 +32,13 @@ A complete working example lives in `examples/episode.json`.
   "title": "The Shop With Zero Customers",
   "format": { "width": 1080, "height": 1920, "fps": 30 },   // defaults shown
   "style": {
-    "palette": "warm-retro",     // warm-retro | pastel-pop | noir | sunny-suburb
+    "palette": "warm-retro",     // warm-retro | pastel-pop | noir | sunny-suburb | old-town (1850s-1930s, cobbles + shutters)
+    "look": "ink",               // ink (default): screen-space ink lines + depth of field | classic: no post pass, faster
+    "ink": 1,                    // ink line strength 0-1
+    "inkWidth": 2.2,             // line width in px at 1080x1920 (scales with resolution)
+    "inkColor": "#17120f",
+    "inkFade": [60, 260],        // metres where lines start / finish fading into the distance
+    "dof": 1,                    // background blur strength; 0 = everything sharp
     "grain": 0.035,              // 0 disables film grain
     "vignette": 0.38
   },
@@ -50,6 +56,18 @@ A complete working example lives in `examples/episode.json`.
   "shots": [ { ...shot... } ]
 }
 ```
+
+## The "ink" look (how it's made, so you can tune it)
+Every frame renders twice: a normal+depth pass and a colour pass. Ink goes on the near side of every
+depth jump (silhouettes) and wherever neighbouring normals disagree on one surface (creases: box edges,
+window frames, columns), fading out between `inkFade` metres. Then a 48-tap depth-of-field gather
+blurs what's off the focus distance; each sample is checked against its own blur radius, so a sharp
+subject never smears into the blurred background. Ground, walls and floors use painted grey textures
+(cobble, siding, brick, plaster, planks, asphalt, grass, tiles) tinted by the palette colour, mapped in
+metres so texel density stays constant. Outdoor sets get a far layer: hills, cypress and round trees,
+optional snow-capped mountains (`old-town` has them) and painted cloud cards; fog colour = sky horizon
+colour, so distance melts into the sky. Rendering costs ~2x the classic look; use `"look": "classic"` for
+quick drafts if time matters.
 
 ## Word cues (the easy way to time anything)
 Any time field — actor `actionStart`/`moveStart`/`moveEnd`, `actions[].at`, camera `at`, `shake[].at`,
@@ -86,7 +104,8 @@ Reuse across episodes so the channel looks consistent: copy its fields into each
 ```jsonc
 {
   "id": "s3",                         // stable id; voice files and critic notes refer to it
-  "set": "shop",                      // street | shop | room | office | kitchen | park | void
+  "set": "shop",                      // street | shop | plaza | room | office | kitchen | park | void
+                                      // plaza = cobbled square + grand building (hotel/bank/palace): "signText" names it
   "time": "golden",                   // day | golden | night | interior — picks a lighting preset; for
                                       // interior-warm or moody use "lighting": {"preset": ...} instead
   "lighting": { "preset": "moody",    // optional explicit preset: day golden night interior-warm moody
@@ -177,6 +196,8 @@ screen, a sign on a door. Use them for the payoff.
   "amount": 0.6,             // strength of the move (push-in: final distance factor; orbit/pan: degrees/metres)
   "at": 1.2,                 // punch-in: when (s) the snap zoom happens — put it on the key word
   "handheld": 0.25,          // 0 = locked off; default 0.25 adds a little life
+  "focus": "milo",           // depth of field focuses on the camera target by default; an actor id or metres overrides
+  "aperture": 1,             // per-shot blur strength (0 sharp, 1.5 dreamy); overrides style.dof
   "dutch": 8                 // roll in degrees for unease
 }
 ```
