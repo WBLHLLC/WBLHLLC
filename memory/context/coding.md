@@ -33,6 +33,12 @@ coding practice. The short version lives in CLAUDE.md under "Coding rules".
 - "Done" means measured: tests pass, plus a check that proves the result (assemble.py prints audio
   levels, frozen and black spans; for apps, run them and look at the screen). Report failures as they are.
 
+- Pipes hide failures: `cmd | tail` exits 0 even when `cmd` crashed. Use `set -o pipefail` (or no
+  pipe) for anything whose success we report, and check that the expected output file exists.
+- Long jobs: test the full length, not just one sample. A per-item leak only shows at the end (the
+  3D renderer leaked textures per shot and crashed at 35.8 s of 39 s). Measure resource counts
+  across a long run (see the memcheck approach in commit 8d6ba29) and dispose what each step owns.
+
 ## 5. Free first, with a fallback chain
 - Default to free/local options; paid services are opt-in and each step that costs money says so.
 - Chain providers so one outage doesn't stop the work (voice: ElevenLabs → Edge → Piper).
