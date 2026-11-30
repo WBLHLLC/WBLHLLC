@@ -23,7 +23,7 @@ function toonGradient() {
   const data = new Uint8Array([90, 160, 225, 255]);
   TOON_GRADIENT = new THREE.DataTexture(data, data.length, 1, THREE.RedFormat);
   TOON_GRADIENT.minFilter = TOON_GRADIENT.magFilter = THREE.NearestFilter;
-  TOON_GRADIENT.needsUpdate = true;
+  TOON_GRADIENT.needsUpdate = true; TOON_GRADIENT.userData.shared = true;
   return TOON_GRADIENT;
 }
 const matCache = new Map();
@@ -34,10 +34,10 @@ function toon(color, opts = {}) {
     ? new THREE.MeshBasicMaterial({ color: col(color) })
     : new THREE.MeshToonMaterial({ color: col(color), gradientMap: toonGradient() });
   if (opts.emissive) { m.emissive = col(opts.emissive); m.emissiveIntensity = opts.emissiveIntensity ?? 1; }
-  matCache.set(key, m);
+  m.userData.shared = true; matCache.set(key, m);
   return m;
 }
-const OUTLINE_MAT = new THREE.MeshBasicMaterial({ color: 0x15110f, side: THREE.BackSide });
+const OUTLINE_MAT = new THREE.MeshBasicMaterial({ color: 0x15110f, side: THREE.BackSide }); OUTLINE_MAT.userData.shared = true;
 
 function mesh(geo, color, { outline = 0.0, shadow = true, emissive, flat } = {}) {
   const m = new THREE.Mesh(geo, toon(color, { emissive, flat }));
@@ -115,13 +115,13 @@ function paintTex(kind) {
     for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = grey(0.86 + hash(i * 4 + j) * 0.1); g.fillRect(i * N / 4 + 3, j * N / 4 + 3, N / 4 - 6, N / 4 - 6); }
   } else { g.fillStyle = '#fff'; g.fillRect(0, 0, N, N); }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  TEX_CACHE.set(kind, t); return t;
+  t.userData.shared = true; TEX_CACHE.set(kind, t); return t;
 }
 const PAINT_MATS = new Map();
 function paintedMat(color, kind) {
   const key = `${color}|${kind}`; if (PAINT_MATS.has(key)) return PAINT_MATS.get(key);
   const m = new THREE.MeshToonMaterial({ color: col(color), map: paintTex(kind), gradientMap: toonGradient() });
-  PAINT_MATS.set(key, m); return m;
+  m.userData.shared = true; PAINT_MATS.set(key, m); return m;
 }
 // tbox: a box whose UVs are in metres / tile, so texture density is constant whatever its size.
 function tboxGeo(w, h, d, tile = 2) {
@@ -350,7 +350,7 @@ function cloudTex() {
   g.fillRect(70, 160, 380, 50);
   g.globalCompositeOperation = 'source-atop'; const gr = g.createLinearGradient(0, 120, 0, 215); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(150,170,200,0.55)'); g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
   g.globalCompositeOperation = 'destination-out'; g.fillRect(0, 210, 512, 46);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; CLOUD_TEX.t = t; return t;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.userData.shared = true; CLOUD_TEX.t = t; return t;
 }
 function buildBackdrop(g, pal, night, opts = {}) {
   const hillCol = pal.hills || '#7fae62';
@@ -559,6 +559,23 @@ function drawTitleCard(g, W, H, text, t, dur, yFrac = 0.16) {
 }
 
 // ---------- the studio ----------
+// Free everything a shot's scene owns (geometry, per-shot materials, sign/screen/sky textures, shadow
+// maps). Shared cached materials and textures are marked userData.shared and kept. Without this a
+// long episode slowly fills GPU memory and the headless browser crashes near the end.
+function disposeScene(scene) {
+  const freeTex = (t) => { if (t && !t.userData?.shared) t.dispose(); };
+  scene.traverse((o) => {
+    o.geometry?.dispose?.();
+    for (const m of [].concat(o.material || [])) {
+      if (m.userData?.shared) continue;
+      for (const key of ['map', 'emissiveMap', 'alphaMap']) freeTex(m[key]);
+      m.dispose();
+    }
+    if (o.isLight && o.shadow?.map) { o.shadow.map.dispose(); o.shadow.map = null; }
+  });
+  if (scene.background?.isTexture) freeTex(scene.background);
+}
+
 export class Studio {
   constructor(canvas, outCanvas, episode, timeline) {
     this.ep = episode; this.tl = timeline;
@@ -579,7 +596,7 @@ export class Studio {
 
   sceneFor(si) {
     if (this.cache.has(si)) return this.cache.get(si);
-    for (const [k, v] of this.cache) if (Math.abs(k - si) > 1) { v.scene.traverse((o) => o.geometry?.dispose?.()); this.cache.delete(k); }
+    for (const [k, v] of this.cache) if (Math.abs(k - si) > 1) { disposeScene(v.scene); this.cache.delete(k); }
     const shot = this.ep.shots[si];
     const scene = new THREE.Scene();
     const preset = shot.lighting?.preset || ({ night: 'night', golden: 'golden', interior: 'interior-warm' }[shot.time]) || (['room', 'office', 'kitchen'].includes(shot.set) ? 'interior-warm' : 'day');

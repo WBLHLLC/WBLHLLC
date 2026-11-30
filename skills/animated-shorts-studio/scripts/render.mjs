@@ -108,6 +108,7 @@ if (process.env.CHROME_PATH) launchOpts.executablePath = process.env.CHROME_PATH
 const browser = await chromium.launch(launchOpts);
 const page = await browser.newPage({ viewport: { width: 400, height: 400 } });
 page.on('pageerror', (e) => console.error('[page]', e.message));
+page.on('crash', () => { console.error('[page] the browser tab crashed (usually out of memory); nothing after this frame was rendered'); });
 page.on('console', (m) => { if (m.type() === 'error' && !/favicon|404/.test(m.text())) console.error('[page]', m.text()); });
 await page.goto(`http://127.0.0.1:${port}/assets/engine/index.html`);
 await page.waitForFunction(() => window.STUDIO_READY === true);
