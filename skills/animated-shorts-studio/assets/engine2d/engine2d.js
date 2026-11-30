@@ -30,6 +30,7 @@ export class Flat {
     g.save(); g.translate(x, y); g.rotate((rot * Math.PI) / 180); g.scale(p, p);
     let s = size; g.font = `${s}px ${HAND}`;
     const lines = String(text).toUpperCase().split('\n');
+    maxH = Math.min(maxH, 2 * Math.min(y - 40, DH * 0.86 - y));
     while ((Math.max(...lines.map((l) => g.measureText(l).width)) > maxW || lines.length * s * 1.02 > maxH) && s > 40) { s -= 4; g.font = `${s}px ${HAND}`; }
     g.textAlign = align; g.textBaseline = 'middle'; g.lineJoin = 'round';
     lines.forEach((l, i) => {
@@ -179,7 +180,9 @@ export class Flat {
     const txt = chunk.map((w) => w.w.toUpperCase());
     const space = size * 0.3; let total = txt.reduce((s, w) => s + g.measureText(w).width, 0) + space * (txt.length - 1);
     while (total > 940 && size > 50) { size -= 4; g.font = `${size}px ${BOLD}`; total = txt.reduce((s, w) => s + g.measureText(w).width, 0) + space * (txt.length - 1); }
-    const cy = this.b.captionY || Math.min(0.86, this.groundY && this.groundY < 1 ? this.groundY + 0.07 : 0.76); // bottom ~14% is under the Shorts UI
+    // the bottom ~14% sits under the Shorts UI: keep the caption's lower edge above 0.86 (applied after sizing)
+    let cy = this.b.captionY || (this.groundY && this.groundY < 1 ? this.groundY + 0.07 : 0.76);
+    cy = Math.min(cy, 0.86 - (size * 0.6) / DH);
     g.save(); g.translate(DW / 2, DH * cy); g.scale(lerp(0.85, 1, p), lerp(0.85, 1, p));
     let x = -total / 2; g.textBaseline = 'middle'; g.lineJoin = 'round';
     txt.forEach((w, i) => {

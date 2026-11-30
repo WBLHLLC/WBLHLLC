@@ -65,7 +65,7 @@ ICONS = {
     "shrink": "🔻", "tiny": "🔬", "small": "🤏", "huge": "🦣", "giant": "🦣", "big": "🦣", "blob": "🫧", "bubble": "🫧", "transform": "🔄",
     "change": "🔄", "become": "🔄", "back": "🔙", "again": "🔁", "reset": "🔁", "new": "✨", "map": "🗺️", "book": "📖", "paper": "📜",
 }
-PLACE_BY_TOPIC = [("ocean", "ocean sea fish whale shark jellyfish octopus coral reef"), ("space", "space planet star moon galaxy astronaut rocket mars"),
+PLACE_BY_TOPIC = [("ocean", "ocean sea fish whale shark jellyfish octopus coral reef"), ("space", "space planet star moon galaxy galaxies astronaut rocket mars"),
                   ("lab", "science lab cell body brain dna chemistry experiment medicine virus"), ("forest", "forest animal tree jungle nature bird insect"),
                   ("city", "city business money phone shop work office tech"), ("desert", "desert sand egypt pyramid camel"),
                   ("history", "history ancient king queen war empire rome medieval castle"), ("farm", "farm cow food plant crop"), ("home", "home family kitchen")]
@@ -121,8 +121,8 @@ def label_for(words, n=2):
 
 def storyboard(short, voice):
     seed = int(short.get("seed", 1)); topic = (short.get("topic") or short.get("title") or "").lower()
-    topic_words = set(re.findall(r"\w+", topic))  # whole words: "research" must not match "sea"
-    place = short.get("place") or next((p for p, kws in PLACE_BY_TOPIC if topic_words & set(kws.split())), "lab")
+    # whole words with an optional plural: "sharks" matches shark, "research" no longer matches sea, "startup" not star
+    place = short.get("place") or next((p for p, kws in PLACE_BY_TOPIC if any(re.search(rf"\b{k}(s|es)?\b", topic) for k in kws.split())), "lab")
     art = dict(ARTS[seed % len(ARTS)]); art.update({"place": place, "ink": "#141824", "grain": 0.06}); art.update(short.get("art", {}))
     host = {"skin": "#f3d3b5", "hair": "#2b1d14", **HOSTS.get(place, HOSTS["lab"]), **short.get("host", {})}
     ICONS.update({k.lower(): v for k, v in short.get("icons", {}).items()})
@@ -152,6 +152,8 @@ def storyboard(short, voice):
         if tpl == "versus": shot["sfx"].append({"name": "pop", "at": round(v["duration"] * 0.27, 2), "gain": 0.7})
         if tpl == "stamp": shot["sfx"] = [{"name": "thunk", "at": round(min(0.6, v["duration"] * 0.4), 2), "gain": 0.9}]
         ov = short.get("shots", {}).get(sid, {})
+        if not isinstance(ov, dict): raise RuntimeError(f'short.json "shots"."{sid}" must be an object like {{"icon": "🐙"}}')
+        if "template" in ov and not isinstance(ov["template"], str): raise RuntimeError(f'short.json "shots"."{sid}"."template" must be a name like "versus"')
         if ov.get("template") and ov["template"] not in TEMPLATES:
             print(f"  warning: {sid} template '{ov['template']}' unknown (use {', '.join(sorted(TEMPLATES))}); kept '{tpl}'", file=sys.stderr)
             ov = {k: x for k, x in ov.items() if k != "template"}
@@ -166,7 +168,7 @@ def storyboard(short, voice):
 
 def make_voice(short, out, engine):
     import voice as V
-    text = short.get("script", "").strip(); vc = short.get("voice", {}); speed = float(vc.get("speed", 1.05))
+    text = (short.get("script") or "").strip(); vc = short.get("voice", {}); speed = float(vc.get("speed", 1.05))
     order = ["elevenlabs", "edge", "piper"] if engine == "auto" else [engine]
     for eng in order:
         try:
@@ -197,11 +199,13 @@ def main():
 
 def build(a):
     short = json.loads(Path(a.short).read_text()); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    if not a.from_board and not a.voiceover and not short.get("script", "").strip():
+    if not isinstance(short, dict) or not isinstance(short.get("shots", {}), dict) or not isinstance(short.get("script") or "", str):
+        raise RuntimeError('short.json must be an object with "script" as text and "shots" as an object (see the header of flat_short.py)')
+    if not a.from_board and not a.voiceover and not (short.get("script") or "").strip():
         raise RuntimeError("short.json has no \"script\": write the narration (or pass --voiceover with your own recording)")
     board_p = out / "board.json"
     if not a.from_board:
-        (out / "script.txt").write_text(short.get("script", "").strip() + "\n")
+        (out / "script.txt").write_text((short.get("script") or "").strip() + "\n")
         if a.voiceover:
             track = out / ("voiceover" + Path(a.voiceover).suffix); eng = "user voiceover"
             if not (track.exists() and track.resolve() == Path(a.voiceover).resolve()): shutil.copy(a.voiceover, track)
@@ -222,7 +226,7 @@ def build(a):
     run(node + ["--out", str(out / "video.mp4")])
     mix = run([sys.executable, str(HERE / "assemble.py"), str(out / "video.mp4"), str(out / "timeline.json"), str(out / "final.mp4"),
                "--episode", str(board_p), "--music", short.get("music", "mystery")])
-    words = len(short.get("script", "").split())
+    words = len((short.get("script") or "").split())
     print(json.dumps({"video": str(out / "final.mp4"), "contact_sheet": sheet, "seconds": round(board["total"], 1), "words": words,
                       "shots": len(board["shots"]), "place": board["art"]["place"], "voice": board.get("voiceEngine")}))
     print(mix.strip().splitlines()[-1] if mix.strip() else "", file=sys.stderr)
