@@ -16,6 +16,8 @@ Shorthand used in this repo and in chats with the owner.
 | board.json | the flat lane's generated storyboard (don't read into context: per-frame data) |
 | old-town / plaza | 1850s-1930s palette / cobbled square with grand building set |
 | first reader | the beta-reader skill (`.claude/skills/first-reader`) |
+| coding playbook | `memory/context/coding.md`: the video lessons applied to code |
+| scope check / dep check / archaeology | scope-creep-detector / dependency-doctor / commit-archaeologist skills |
 | awesome-llm-apps | Apache-2.0 library of 100+ AI app templates; see memory/context/ai-app-library.md |
 | ReachMora | YouTube creator whose two Shorts tutorials we learned from |
 | free-first | try free tools before paid ones, and say when a step costs money |

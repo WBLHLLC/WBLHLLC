@@ -11,6 +11,7 @@ revenue, run in-house. Site: wblegacyholdings.com. Repo: github.com/WBLHLLC/WBLH
 | `memory/` | glossary, projects, context, learnings |
 | `.claude/skills/youtube-content-system/` | YouTube system skill |
 | `.claude/skills/first-reader/` | beta-reader skill (Apache-2.0, from awesome-llm-apps) |
+| `.claude/skills/scope-creep-detector/`, `dependency-doctor/`, `commit-archaeologist/` | code-review helpers (Apache-2.0, from awesome-llm-apps); how/when: `memory/context/coding.md` |
 | `skills/animated-shorts-studio/` | animated Shorts engine (3D ink + flat 2D); run `setup.sh` once |
 | `dist/animated-shorts-studio.skill` | uploadable package for claude.ai |
 | branch `website-brand-film` | brand film assets + About page section |

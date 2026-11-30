@@ -30,6 +30,17 @@ then `memory/glossary.md`, then ask.
 - Never route Claude Code through third-party "free model" gateways (they see every prompt and file).
 - Never recreate another creator's videos, characters or look shot-for-shot; take the format, make it ours.
 
+## Coding rules (full playbook: `memory/context/coding.md`)
+- AI features start from an awesome-llm-apps template; read every file before copying/installing.
+- Never ship v1: after non-trivial code, a fresh reviewer agent (sees code, not our reasoning) →
+  fix → re-review until nothing real is left (max 3 rounds).
+- Heavy work goes in scripts that take a small input and print a short summary; long runs in the
+  background with a cheap preview first. Deterministic (seeded) code; "done" = tests + a measured check.
+- Free/local first with provider fallbacks; paid steps say so; secrets only in `.env` / environment settings.
+- Before commit: `scope-creep-detector` (split anything off-intent; one feature per PR);
+  `dependency-doctor` when a manifest changes; `commit-archaeologist` before deleting odd code;
+  `first-reader` for READMEs and docs.
+
 ## "Learn this" (video links)
 Download + transcribe the video, pull out the method, apply it to our tools, then log it in
 `memory/learnings/video-lessons.md` (date, link, lessons, what we changed) and update this file if a

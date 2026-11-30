@@ -7,8 +7,11 @@ what we built or changed because of it.
 https://www.facebook.com/share/r/1ADwBg826G/
 - awesome-llm-apps: 100+ Apache-2.0 AI apps; copy an app's clone command into a coding agent and it
   builds it.
-- **Applied:** catalog + WBLH picks in `memory/context/ai-app-library.md`; installed the
-  `first-reader` skill (beta readers for scripts/copy) in `.claude/skills/`.
+- **Applied:** catalog + WBLH picks in `memory/context/ai-app-library.md`; installed `first-reader`,
+  and (owner: "apply to code as well") the code skills `scope-creep-detector`, `dependency-doctor`,
+  `commit-archaeologist`. All lessons from the three videos written up as coding practice in
+  `memory/context/coding.md`; first use: pinned animated-shorts-studio Python deps (requirements.txt),
+  independent code review of the flat lane.
 
 ## 2026-11-30 · ReachMora: "Make Viral AI Shorts for FREE with Claude Code (Free Shorts Kit)"
 https://www.facebook.com/share/v/1dNjUFsaXA/
