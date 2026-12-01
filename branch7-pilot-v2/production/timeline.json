@@ -1,0 +1,911 @@
+{
+"events": [
+{
+"i": 0,
+"img": "syn_dark",
+"s": 0.0,
+"x": {},
+"lines": [
+{
+"sp": "SYNERGY",
+"txt": "Year-end performance reviews are complete. One of you exceeded expectations.",
+"s": 0.3,
+"e": 4.928277,
+"clips": [
+"00_0"
+]
+}
+],
+"e": 5.378277
+},
+{
+"i": 1,
+"img": "table_shock",
+"s": 5.378277,
+"x": {},
+"lines": [
+{
+"sp": "SYNERGY",
+"txt": "Everyone else met them. Barely.",
+"s": 5.498277,
+"e": 7.190545,
+"clips": [
+"01_0"
+]
+}
+],
+"e": 7.640545
+},
+{
+"i": 2,
+"img": "rick_who",
+"s": 7.640545,
+"x": {},
+"lines": [
+{
+"sp": "RICK",
+"txt": "One of us? Who?",
+"s": 7.7605450000000005,
+"e": 8.73576,
+"clips": [
+"02_0"
+]
+}
+],
+"e": 9.18576
+},
+{
+"i": 3,
+"img": "syn_clock",
+"s": 9.18576,
+"x": {},
+"lines": [
+{
+"sp": "SYNERGY",
+"txt": "Results will be revealed at five p.m.",
+"s": 9.30576,
+"e": 11.378753,
+"clips": [
+"03_0"
+]
+}
+],
+"e": 11.828752999999999
+},
+{
+"i": 4,
+"img": "gary_th1",
+"s": 11.828752999999999,
+"x": {},
+"lines": [
+{
+"sp": "GARY",
+"txt": "Pressure is how diamonds are made. Also kidney stones.",
+"s": 11.948752999999998,
+"e": 14.336825999999999,
+"clips": [
+"04_0"
+]
+}
+],
+"e": 14.786825999999998
+},
+{
+"i": 5,
+"img": "TITLE",
+"s": 14.786825999999998,
+"x": {
+"dur": 2.6
+},
+"lines": [],
+"e": 17.386826
+},
+{
+"i": 6,
+"img": "CARD:9:00 AM",
+"s": 17.386826,
+"x": {},
+"lines": [],
+"e": 18.536825999999998
+},
+{
+"i": 7,
+"img": "gary_th2",
+"s": 18.536825999999998,
+"x": {},
+"lines": [
+{
+"sp": "GARY",
+"txt": "Last year corporate said I'm too nice in reviews. I gave everybody a ten. Including the guy who quit in March.",
+"s": 18.656826,
+"e": 24.123673999999998,
+"clips": [
+"07_0"
+]
+}
+],
+"e": 24.573673999999997
+},
+{
+"i": 8,
+"img": "gary_th3",
+"s": 24.573673999999997,
+"x": {},
+"lines": [
+{
+"sp": "GARY",
+"txt": "So this year, Synergy writes them. She doesn't care about my feelings. I told her about my feelings. She muted me.",
+"s": 24.693673999999998,
+"e": 30.429342999999996,
+"clips": [
+"08_0"
+]
+}
+],
+"e": 30.879342999999995
+},
+{
+"i": 9,
+"img": "brenda_binder",
+"s": 30.879342999999995,
+"x": {},
+"lines": [
+{
+"sp": "BRENDA",
+"txt": "I made a binder of my accomplishments. It's color-coded. Green means I did it. Also green means I helped.",
+"s": 30.999342999999996,
+"e": 36.821315999999996,
+"clips": [
+"09_0"
+]
+}
+],
+"e": 37.271316
+},
+{
+"i": 10,
+"img": "rick_deadpan",
+"s": 37.271316,
+"x": {},
+"lines": [
+{
+"sp": "RICK",
+"txt": "It's all green, Brenda.",
+"s": 37.391315999999996,
+"e": 38.371883,
+"clips": [
+"10_0"
+]
+}
+],
+"e": 38.821883
+},
+{
+"i": 11,
+"img": "brenda_binder",
+"s": 38.821883,
+"x": {
+"zoom": "in2"
+},
+"lines": [
+{
+"sp": "BRENDA",
+"txt": "I had a very good year.",
+"s": 38.941883,
+"e": 40.006668,
+"clips": [
+"11_0"
+]
+}
+],
+"e": 40.456668
+},
+{
+"i": 12,
+"img": "doug_lunch",
+"s": 40.456668,
+"x": {},
+"lines": [
+{
+"sp": "DOUG",
+"txt": "My big accomplishment? I came back after lunch. Every single day. That's two hundred and forty comebacks.",
+"s": 40.576668,
+"e": 45.98787,
+"clips": [
+"12_0"
+]
+}
+],
+"e": 46.437870000000004
+},
+{
+"i": 13,
+"img": "linda_review",
+"s": 46.437870000000004,
+"x": {},
+"lines": [
+{
+"sp": "LINDA",
+"txt": "I don't do self-reviews. I am the review.",
+"s": 46.55787,
+"e": 48.466668,
+"clips": [
+"13_0"
+]
+}
+],
+"e": 48.916668
+},
+{
+"i": 14,
+"img": "CARD:10:30 AM \u00b7 RICK",
+"s": 48.916668,
+"x": {},
+"lines": [],
+"e": 50.066668
+},
+{
+"i": 15,
+"img": "syn_rick",
+"s": 50.066668,
+"x": {},
+"lines": [
+{
+"sp": "SYNERGY",
+"txt": "Rick. Strengths: honest. Weaknesses: honest, out loud.",
+"s": 50.186668,
+"e": 53.599616,
+"clips": [
+"15_0"
+]
+}
+],
+"e": 54.049616
+},
+{
+"i": 16,
+"img": "rick_yell",
+"s": 54.049616,
+"x": {
+"shake": 1
+},
+"lines": [
+{
+"sp": "RICK",
+"txt": "That's the same thing!",
+"s": 54.169616,
+"e": 55.08372,
+"clips": [
+"16_0"
+]
+}
+],
+"e": 55.53372
+},
+{
+"i": 17,
+"img": "syn_smug",
+"s": 55.53372,
+"x": {},
+"lines": [
+{
+"sp": "SYNERGY",
+"txt": "Correct. You have one personality trait, and it is a problem.",
+"s": 55.65372,
+"e": 59.057167,
+"clips": [
+"17_0"
+]
+}
+],
+"e": 59.507167
+},
+{
+"i": 18,
+"img": "rick_th",
+"s": 59.507167,
+"x": {},
+"lines": [
+{
+"sp": "RICK",
+"txt": "A toaster just did my therapy.",
+"s": 59.627167,
+"e": 61.106169,
+"clips": [
+"18_0"
+]
+}
+],
+"e": 61.556169000000004
+},
+{
+"i": 19,
+"img": "CARD:11:15 AM \u00b7 DOUG",
+"s": 61.556169000000004,
+"x": {},
+"lines": [],
+"e": 62.706169
+},
+{
+"i": 20,
+"img": "syn_chart",
+"s": 62.706169,
+"x": {},
+"lines": [
+{
+"sp": "SYNERGY",
+"txt": "Doug. You spent four hundred hours in the break room.",
+"s": 62.826169,
+"e": 65.477915,
+"clips": [
+"20_0"
+]
+}
+],
+"e": 65.927915
+},
+{
+"i": 21,
+"img": "doug_burrito",
+"s": 65.927915,
+"x": {},
+"lines": [
+{
+"sp": "DOUG",
+"txt": "Collaborating.",
+"s": 66.047915,
+"e": 66.59664500000001,
+"clips": [
+"21_0"
+]
+}
+],
+"e": 67.046645
+},
+{
+"i": 22,
+"img": "syn_smug",
+"s": 67.046645,
+"x": {
+"zoom": "out"
+},
+"lines": [
+{
+"sp": "SYNERGY",
+"txt": "With a burrito.",
+"s": 67.166645,
+"e": 68.000364,
+"clips": [
+"22_0"
+]
+}
+],
+"e": 68.450364
+},
+{
+"i": 23,
+"img": "doug_burrito",
+"s": 68.450364,
+"x": {
+"zoom": "in2"
+},
+"lines": [
+{
+"sp": "DOUG",
+"txt": "He's a team player.",
+"s": 68.570364,
+"e": 69.256691,
+"clips": [
+"23_0"
+]
+}
+],
+"e": 69.70669099999999
+},
+{
+"i": 24,
+"img": "CARD:12:00 PM \u00b7 TYLER",
+"s": 69.70669099999999,
+"x": {},
+"lines": [],
+"e": 70.856691
+},
+{
+"i": 25,
+"img": "syn_tyler",
+"s": 70.856691,
+"x": {},
+"lines": [
+{
+"sp": "SYNERGY",
+"txt": "Tyler. Exceptional work. Recommended raise: zero percent.",
+"s": 70.976691,
+"e": 74.708233,
+"clips": [
+"25_0"
+]
+}
+],
+"e": 75.158233
+},
+{
+"i": 26,
+"img": "tyler_why",
+"s": 75.158233,
+"x": {},
+"lines": [
+{
+"sp": "TYLER",
+"txt": "Why zero?",
+"s": 75.278233,
+"e": 75.916238,
+"clips": [
+"26_0"
+]
+}
+],
+"e": 76.366238
+},
+{
+"i": 27,
+"img": "syn_smug",
+"s": 76.366238,
+"x": {
+"zoom": "in2"
+},
+"lines": [
+{
+"sp": "SYNERGY",
+"txt": "You are unpaid. Zero percent of zero is still a raise. In spirit.",
+"s": 76.486238,
+"e": 81.144243,
+"clips": [
+"27_0"
+]
+}
+],
+"e": 81.59424299999999
+},
+{
+"i": 28,
+"img": "tyler_lot",
+"s": 81.59424299999999,
+"x": {},
+"lines": [
+{
+"sp": "TYLER",
+"txt": "My desk got a parking ticket.",
+"s": 81.714243,
+"e": 82.964062,
+"clips": [
+"28_0"
+]
+}
+],
+"e": 83.41406199999999
+},
+{
+"i": 29,
+"img": "CARD:1:30 PM \u00b7 THE RAISE",
+"s": 83.41406199999999,
+"x": {},
+"lines": [],
+"e": 84.56406199999999
+},
+{
+"i": 30,
+"img": "gary_raise",
+"s": 84.56406199999999,
+"x": {},
+"lines": [
+{
+"sp": "GARY",
+"txt": "Great news, everybody! Corporate approved raises. Two percent!",
+"s": 84.684062,
+"e": 87.092724,
+"clips": [
+"30_0"
+]
+}
+],
+"e": 87.54272399999999
+},
+{
+"i": 31,
+"img": "rick_eggs",
+"s": 87.54272399999999,
+"x": {},
+"lines": [
+{
+"sp": "RICK",
+"txt": "Two percent? Eggs went up forty. I'm getting a raise so I can lose money slower.",
+"s": 87.662724,
+"e": 91.847735,
+"clips": [
+"31_0"
+]
+}
+],
+"e": 92.29773499999999
+},
+{
+"i": 32,
+"img": "brenda_hand",
+"s": 92.29773499999999,
+"x": {},
+"lines": [
+{
+"sp": "BRENDA",
+"txt": "I'd like to donate my two percent back to the company.",
+"s": 92.417735,
+"e": 94.534016,
+"clips": [
+"32_0"
+]
+}
+],
+"e": 94.98401599999998
+},
+{
+"i": 33,
+"img": "all_no",
+"s": 94.98401599999998,
+"x": {
+"shake": 1
+},
+"lines": [
+{
+"sp": "ALL",
+"txt": "No!",
+"s": 95.10401599999999,
+"e": 95.73009299999998,
+"clips": [
+"33_0_0",
+"33_0_1",
+"33_0_2",
+"33_0_3"
+]
+}
+],
+"e": 96.18009299999999
+},
+{
+"i": 34,
+"img": "CARD:3:00 PM \u00b7 GARY",
+"s": 96.18009299999999,
+"x": {},
+"lines": [],
+"e": 97.33009299999999
+},
+{
+"i": 35,
+"img": "gary_poem",
+"s": 97.33009299999999,
+"x": {},
+"lines": [
+{
+"sp": "GARY",
+"txt": "I wrote my self-review. As a poem.",
+"s": 97.450093,
+"e": 99.079776,
+"clips": [
+"35_0"
+]
+}
+],
+"e": 99.529776
+},
+{
+"i": 36,
+"img": "syn_smug",
+"s": 99.529776,
+"x": {
+"zoom": "out"
+},
+"lines": [
+{
+"sp": "SYNERGY",
+"txt": "It rhymes leader with leader.",
+"s": 99.649776,
+"e": 101.17837,
+"clips": [
+"36_0"
+]
+}
+],
+"e": 101.62837
+},
+{
+"i": 37,
+"img": "gary_poem",
+"s": 101.62837,
+"x": {
+"zoom": "in2"
+},
+"lines": [
+{
+"sp": "GARY",
+"txt": "Because I'm consistent.",
+"s": 101.74837000000001,
+"e": 102.553291,
+"clips": [
+"37_0"
+]
+}
+],
+"e": 103.003291
+},
+{
+"i": 38,
+"img": "syn_red",
+"s": 103.003291,
+"x": {
+"sting": "buzz"
+},
+"lines": [
+{
+"sp": "SYNERGY",
+"txt": "Rating: needs improvement.",
+"s": 103.12329100000001,
+"e": 104.74891500000001,
+"clips": [
+"38_0"
+]
+}
+],
+"e": 105.548915
+},
+{
+"i": 39,
+"img": "gary_printer",
+"s": 105.548915,
+"x": {},
+"lines": [
+{
+"sp": "GARY",
+"txt": "She said it in front of the printer. The printer knows.",
+"s": 105.668915,
+"e": 107.89549099999999,
+"clips": [
+"39_0"
+]
+}
+],
+"e": 108.345491
+},
+{
+"i": 40,
+"img": "CARD:4:59 PM",
+"s": 108.345491,
+"x": {},
+"lines": [],
+"e": 109.495491
+},
+{
+"i": 41,
+"img": "conf_reveal",
+"s": 109.495491,
+"x": {
+"drumroll": 1
+},
+"lines": [
+{
+"sp": "SYNERGY",
+"txt": "Revealing the employee who exceeded expectations.",
+"s": 109.615491,
+"e": 112.45726,
+"clips": [
+"41_0"
+]
+}
+],
+"e": 112.90726000000001
+},
+{
+"i": 42,
+"img": "brenda_pray",
+"s": 112.90726000000001,
+"x": {},
+"lines": [
+{
+"sp": "BRENDA",
+"txt": "Please be me. Please be me. Please be me.",
+"s": 113.02726000000001,
+"e": 115.17417600000002,
+"clips": [
+"42_0"
+]
+}
+],
+"e": 115.624176
+},
+{
+"i": 43,
+"img": "syn_spot",
+"s": 115.624176,
+"x": {
+"sting": "ding",
+"pre": 0.5
+},
+"lines": [
+{
+"sp": "SYNERGY",
+"txt": "Linda Kowalski.",
+"s": 116.124176,
+"e": 117.095015,
+"clips": [
+"43_0"
+]
+}
+],
+"e": 117.895015
+},
+{
+"i": 44,
+"img": "all_shock",
+"s": 117.895015,
+"x": {
+"shake": 1
+},
+"lines": [
+{
+"sp": "ALL",
+"txt": "Linda?!",
+"s": 118.015015,
+"e": 118.59948200000001,
+"clips": [
+"44_0_0",
+"44_0_1",
+"44_0_2",
+"44_0_3",
+"44_0_4"
+]
+}
+],
+"e": 119.049482
+},
+{
+"i": 45,
+"img": "syn_stats",
+"s": 119.049482,
+"x": {},
+"lines": [
+{
+"sp": "SYNERGY",
+"txt": "Zero errors. Zero missed deadlines. Zero emails sent.",
+"s": 119.169482,
+"e": 122.631636,
+"clips": [
+"45_0"
+]
+}
+],
+"e": 123.081636
+},
+{
+"i": 46,
+"img": "rick_point",
+"s": 123.081636,
+"x": {
+"shake": 1
+},
+"lines": [
+{
+"sp": "RICK",
+"txt": "She doesn't do anything!",
+"s": 123.20163600000001,
+"e": 124.28757700000001,
+"clips": [
+"46_0"
+]
+}
+],
+"e": 124.737577
+},
+{
+"i": 47,
+"img": "syn_smug",
+"s": 124.737577,
+"x": {},
+"lines": [
+{
+"sp": "SYNERGY",
+"txt": "Exactly. A flawless record.",
+"s": 124.857577,
+"e": 126.53000300000001,
+"clips": [
+"47_0"
+]
+}
+],
+"e": 126.980003
+},
+{
+"i": 48,
+"img": "linda_win",
+"s": 126.980003,
+"x": {
+"sting": "fanfare"
+},
+"lines": [
+{
+"sp": "LINDA",
+"txt": "Twenty-two years. Finally, the system works.",
+"s": 127.100003,
+"e": 129.484856,
+"clips": [
+"48_0"
+]
+}
+],
+"e": 130.28485600000002
+},
+{
+"i": 49,
+"img": "gary_ask",
+"s": 130.28485600000002,
+"x": {},
+"lines": [
+{
+"sp": "GARY",
+"txt": "Synergy. What's my one goal for next year?",
+"s": 130.40485600000002,
+"e": 132.08091000000002,
+"clips": [
+"49_0"
+]
+}
+],
+"e": 132.53091
+},
+{
+"i": 50,
+"img": "syn_smug",
+"s": 132.53091,
+"x": {
+"zoom": "in2"
+},
+"lines": [
+{
+"sp": "SYNERGY",
+"txt": "Do less. Like Linda.",
+"s": 132.65091,
+"e": 133.85274700000002,
+"clips": [
+"50_0"
+]
+}
+],
+"e": 134.30274699999998
+},
+{
+"i": 51,
+"img": "gary_tear",
+"s": 134.30274699999998,
+"x": {},
+"lines": [
+{
+"sp": "GARY",
+"txt": "I have never been so inspired.",
+"s": 134.422747,
+"e": 135.699708,
+"clips": [
+"51_0"
+]
+}
+],
+"e": 136.14970799999998
+},
+{
+"i": 52,
+"img": "END",
+"s": 136.14970799999998,
+"x": {
+"dur": 4.0
+},
+"lines": [],
+"e": 140.14970799999998
+}
+],
+"total": 140.14970799999998
+}
