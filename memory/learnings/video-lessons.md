@@ -3,6 +3,11 @@
 One entry per video the owner asked Claude to learn. Newest first. Each says what it taught and
 what we built or changed because of it.
 
+## 2026-12-01 · Owner decision
+- After the plumber Short: "use this in all new videos". The 3D ink look is now the house style for
+  every new video (CLAUDE.md standing rule; youtube-content-system §4-5; studio default). AI generator
+  clips and thumbnails use the ink-look style prompt in memory/projects/youtube-shorts.md.
+
 ## 2026-11-30 · Code Nova: "100+ AI Apps Repo" (reel, 28 s)
 https://www.facebook.com/share/r/1ADwBg826G/
 - awesome-llm-apps: 100+ Apache-2.0 AI apps; copy an app's clone command into a coding agent and it

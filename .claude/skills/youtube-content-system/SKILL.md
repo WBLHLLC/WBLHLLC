@@ -71,6 +71,14 @@ A human reads and corrects every script (paste into Google Docs) before producti
 
 ## 4. Production
 
+**House style (all new videos, from 2026-12-01): the "ink look".** Produce every new video with the
+`animated-shorts-studio` skill (repo `skills/animated-shorts-studio/`, desktop `~/.claude/skills/`)
+in its default 3D ink look, with its critic loop and QA. Use the flat 2D lane only when the owner
+asks for it. Any clip or image from an AI generator must use this style prompt so it matches:
+> toon-shaded 3D cartoon, simple round-headed characters with dot eyes, thick dark ink outlines on every edge, flat colours with 2-3 tone cel shading, painted textures with dark seams, soft depth-of-field background blur, layered hills, trees and painted clouds, fog that melts into the sky, warm readable lighting, vertical 9:16
+
+The routes below are for when the studio can't make a shot (e.g. realistic footage):
+
 - **Free route:** make consistent character images first, then animate image-to-video
   (Google Flow, or the free generators in `references/free-tools.md`), then
   join the clips in CapCut (free). It's slower because of free-tier limits and queues.
@@ -80,6 +88,9 @@ A human reads and corrects every script (paste into Google Docs) before producti
 - Review the entire video before upload. AI makes errors (e.g. double faces), so regenerate them.
 
 ## 5. Thumbnail
+
+House style: the thumbnail is the most expressive frame of our own ink-look video (`ffmpeg -ss <t>`),
+or an image generated with the ink-look style prompt from section 4. Never a different art style.
 
 Find 3 thumbnails from a similar channel that are doing well and **model** them (layout,
 colour, emotion); never copy them. Swap in our main character (give an image model the

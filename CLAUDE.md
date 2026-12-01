@@ -15,14 +15,21 @@ then `memory/glossary.md`, then ask.
 | **Brand film** | branch `website-brand-film`, About page video |
 
 ## Standing rules
+- **House style for ALL new videos: the "ink look"** (as in "The Plumber Who Missed 40 Calls", 2026-11-30).
+  Make every new video with `skills/animated-shorts-studio/` in its default 3D ink look; run the
+  department + critic loop; pass the QA (music/SFX at -6 dB under the voice, no frozen/black frames,
+  captions clear of faces and the Shorts UI); narration from ElevenLabs or the owner's recording for
+  anything published (free Piper voices are for drafts only). Flat 2D lane only when the owner asks
+  for it. Clips from AI generators (Runway, Fal, Higgsfield) use the ink-look style prompt in
+  `memory/projects/youtube-shorts.md` so they match. Existing/published videos are not redone.
 - Content (YouTube, Shorts, scripts, thumbnails, AI video, social posts): load and follow the
   `youtube-content-system` skill in `.claude/skills/`.
 - **Free tools first**: try the free tools in that skill before paid ones; say when a step costs money.
 - Animated Shorts (cartoon stories, animated history, "animate my voiceover"): use
   `skills/animated-shorts-studio/` (run its `setup.sh` once). Default look is "ink" (outlines on
   everything, painted textures, depth of field, layered backgrounds). History: `old-town` palette + `plaza` set.
-- Quick fact/explainer Shorts (daily volume): the skill's flat 2D fast lane,
-  `scripts/flat_short.py short.json out`. Keep Claude's context light: read `storyboard.txt`, not `board.json`.
+- Flat 2D explainer lane (`scripts/flat_short.py short.json out`): only when the owner asks for flat/2D.
+  Keep Claude's context light: read `storyboard.txt`, not `board.json`.
 - Final check on any script, description, email or landing copy: the `first-reader` skill
   ("be my first reader"). It reports where readers drop off; it never rewrites.
 - Need an AI app (voice agent, RAG bot, scraper, research team)? Start from an awesome-llm-apps

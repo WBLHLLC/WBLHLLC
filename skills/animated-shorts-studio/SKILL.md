@@ -34,7 +34,9 @@ user voices it (ElevenLabs or free) → upload → Claude animates to the untouc
 - The user's own voiceover is never edited or re-timed — the picture is timed to it.
 - Keep the user informed with a task list; show them a contact sheet before any long render.
 
-## Two looks — ask which one (or pick from the request)
+## Two looks: the ink episode is the house default
+WB Legacy Holdings uses the **3D ink episode for all new videos**. Don't ask which look; use the flat
+explainer only when the owner asks for it by name ("flat", "2D", "explainer", "fast lane").
 | | **3D ink episode** (§1–10 below) | **Flat explainer** (fast lane, next section) |
 |---|---|---|
 | Looks like | toon 3D world, characters act a story | 2D presenter + sticker icons, VS splits, big text, stamps |
