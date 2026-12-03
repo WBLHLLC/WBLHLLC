@@ -21,3 +21,7 @@ git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.cl
 Needs Claude Code, Git and Bun. Setup also adds hooks to `~/.claude/settings.json`, including a guard against destructive commands. See the repo's `docs/install.md` and `docs/uninstall.md`.
 
 Start with `/review` on a branch that has changes.
+
+## Copy in this repo
+
+`tools/gstack/skills/` holds a copy of gstack's ten core skills (office-hours, autoplan, plan-ceo-review, plan-eng-review, review, qa, ship, careful, freeze, unfreeze), taken from gstack commit `10de133`, with its MIT `LICENSE` and `NOTICE.md`. It's for reference: the skills call gstack's own tools, so install with the command above to use them.
