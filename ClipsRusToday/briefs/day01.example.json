@@ -1,0 +1,13 @@
+{
+  "id": "day01-boston-molasses-flood",
+  "title": "The Day Boston Drowned in Molasses #history #shorts",
+  "description": "January 15, 1919: a tank of molasses burst in Boston's North End. One wild true story from history, every day.",
+  "tags": ["history", "history facts", "boston molasses flood", "1919", "shorts"],
+  "voice": "en-US-GuyNeural",
+  "rate": "+0%",
+  "music": "assets/music/bed.mp3",
+  "scenes": [
+    {"text": "In 1919, a wave of molasses swept through Boston.", "image": "assets/images/day01-1.jpg", "visual": "Archival photo of the wrecked tank, 1919 (Wikimedia Commons, public domain)"},
+    {"text": "It was fifteen feet tall and moved faster than a man could run.", "image": "assets/images/day01-2.jpg", "visual": "Street wreckage photo"}
+  ]
+}

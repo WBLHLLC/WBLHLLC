@@ -1,0 +1,19 @@
+{
+  "id": "day01-great-smog",
+  "title": "The Fog That Killed Thousands in London #history #shorts",
+  "description": "December 5–9, 1952: a freezing fog trapped London's coal smoke for five days. It led to the Clean Air Act of 1956. One wild true story from history, every day.\n\nImages: Joseph Pennell drawings of London (Library of Congress, no known restrictions).\nSources: Met Office, London Museum, History.com.\n\n#history #londonhistory #greatsmog #onthisday #shorts",
+  "tags": ["history", "history facts", "great smog of london", "1952", "london history", "on this day", "clean air act", "shorts"],
+  "voice": "en-US-GuyNeural",
+  "rate": "+0%",
+  "music": "assets/music/bed.mp3",
+  "scenes": [
+    {"text": "In December 1952, the air over London killed thousands of people.", "image": "assets/images/day01-1.jpg", "visual": "St Paul's and Thames in haze. Joseph Pennell drawing, Library of Congress, no known restrictions on publication: https://www.loc.gov/item/2007666938/"},
+    {"text": "A freezing fog rolled in and trapped the smoke from the city's coal fires.", "image": "assets/images/day01-2.jpg", "visual": "Smoking chimneys, East London (1908). Joseph Pennell drawing, Library of Congress, no known restrictions on publication: https://www.loc.gov/item/2007665852/"},
+    {"text": "For five days, people said they couldn't see their own feet.", "image": "assets/images/day01-3.jpg", "visual": "The Monument in fog (c.1905). Joseph Pennell drawing, Library of Congress, no known restrictions on publication: https://www.loc.gov/item/2007665803/"},
+    {"text": "Conductors walked in front of buses with flashlights to guide them.", "image": "assets/images/day01-4.jpg", "visual": "New Oxford Street crowds (1893). Joseph Pennell drawing, Library of Congress, no known restrictions on publication: https://www.loc.gov/item/2003676049/"},
+    {"text": "Cinemas closed, because nobody could see the screen.", "image": "assets/images/day01-5.jpg", "visual": "London from my window, night (1909). Joseph Pennell drawing, Library of Congress, no known restrictions on publication: https://www.loc.gov/item/2003673500/"},
+    {"text": "About four thousand people died. Experts now think it was up to twelve thousand.", "image": "assets/images/day01-6.jpg", "visual": "Text card over blurred Pennell drawing (loc.gov/item/2007665803)"},
+    {"text": "Four years later, Britain passed the Clean Air Act.", "image": "assets/images/day01-7.jpg", "visual": "Text card over blurred Pennell drawing (loc.gov/item/2007665852)"},
+    {"text": "London's clean air today was paid for by that fog.", "image": "assets/images/day01-8.jpg", "visual": "Bright London over Waterloo Bridge. Joseph Pennell drawing, Library of Congress, no known restrictions on publication: https://www.loc.gov/item/2007666776/"}
+  ]
+}
