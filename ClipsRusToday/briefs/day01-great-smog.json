@@ -1,19 +1,350 @@
 {
   "id": "day01-great-smog",
-  "title": "The Fog That Killed Thousands in London #history #shorts",
-  "description": "December 5–9, 1952: a freezing fog trapped London's coal smoke for five days. It led to the Clean Air Act of 1956. One wild true story from history, every day.\n\nImages: Joseph Pennell drawings of London (Library of Congress, no known restrictions).\nSources: Met Office, London Museum, History.com.\n\n#history #londonhistory #greatsmog #onthisday #shorts",
-  "tags": ["history", "history facts", "great smog of london", "1952", "london history", "on this day", "clean air act", "shorts"],
-  "voice": "en-US-GuyNeural",
+  "title": "The Fog That Killed 12,000 People in London #history #shorts",
+  "description": "December 5–9, 1952: a freezing fog trapped London's coal smoke for five days. Cattle choked, buses were led by flashlight, undertakers ran out of coffins — and it took until 2016 to learn why it was so deadly.\n\nImages: Joseph Pennell drawings of London (Library of Congress, no known restrictions).\nSources: Met Office; London Museum; History.com; Smithsonian Magazine (2016, 2024).\n\n#history #londonhistory #greatsmog #onthisday #truestory #shorts",
+  "tags": [
+    "history",
+    "history facts",
+    "great smog of london",
+    "1952",
+    "london history",
+    "on this day",
+    "clean air act",
+    "true story",
+    "shorts"
+  ],
+  "voice": "en-US-BrianMultilingualNeural",
   "rate": "+0%",
+  "audio": "assets/audio/day01-narration.mp3",
   "music": "assets/music/bed.mp3",
+  "ambience": true,
   "scenes": [
-    {"text": "In December 1952, the air over London killed thousands of people.", "image": "assets/images/day01-1.jpg", "visual": "St Paul's and Thames in haze. Joseph Pennell drawing, Library of Congress, no known restrictions on publication: https://www.loc.gov/item/2007666938/"},
-    {"text": "A freezing fog rolled in and trapped the smoke from the city's coal fires.", "image": "assets/images/day01-2.jpg", "visual": "Smoking chimneys, East London (1908). Joseph Pennell drawing, Library of Congress, no known restrictions on publication: https://www.loc.gov/item/2007665852/"},
-    {"text": "For five days, people said they couldn't see their own feet.", "image": "assets/images/day01-3.jpg", "visual": "The Monument in fog (c.1905). Joseph Pennell drawing, Library of Congress, no known restrictions on publication: https://www.loc.gov/item/2007665803/"},
-    {"text": "Conductors walked in front of buses with flashlights to guide them.", "image": "assets/images/day01-4.jpg", "visual": "New Oxford Street crowds (1893). Joseph Pennell drawing, Library of Congress, no known restrictions on publication: https://www.loc.gov/item/2003676049/"},
-    {"text": "Cinemas closed, because nobody could see the screen.", "image": "assets/images/day01-5.jpg", "visual": "London from my window, night (1909). Joseph Pennell drawing, Library of Congress, no known restrictions on publication: https://www.loc.gov/item/2003673500/"},
-    {"text": "About four thousand people died. Experts now think it was up to twelve thousand.", "image": "assets/images/day01-6.jpg", "visual": "Text card over blurred Pennell drawing (loc.gov/item/2007665803)"},
-    {"text": "Four years later, Britain passed the Clean Air Act.", "image": "assets/images/day01-7.jpg", "visual": "Text card over blurred Pennell drawing (loc.gov/item/2007665852)"},
-    {"text": "London's clean air today was paid for by that fog.", "image": "assets/images/day01-8.jpg", "visual": "Bright London over Waterloo Bridge. Joseph Pennell drawing, Library of Congress, no known restrictions on publication: https://www.loc.gov/item/2007666776/"}
+    {
+      "text": "In December 1952, prize cattle at a show in London began choking to death.",
+      "image": "assets/images/archive/pennell-2002705956.jpg",
+      "crop": [
+        0.05,
+        0.07,
+        0.95,
+        0.87
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2002705956/",
+      "label": "LONDON · DECEMBER 1952"
+    },
+    {
+      "text": "Their owners tied sacks soaked in whiskey over their noses, just to help them breathe.",
+      "image": "assets/images/archive/pennell-12018.jpg",
+      "crop": [
+        0.03,
+        0.03,
+        0.97,
+        0.97
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2007665803/"
+    },
+    {
+      "text": "It was a warning. Within days, the same air would kill thousands of people.",
+      "image": "assets/images/archive/pennell-06823.jpg",
+      "crop": [
+        0.08,
+        0.07,
+        0.92,
+        0.93
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2003673500/"
+    },
+    {
+      "text": "London had always been foggy. Locals called the thick ones \"pea-soupers.\"",
+      "image": "assets/images/archive/pennell-2003676011.jpg",
+      "crop": [
+        0.08,
+        0.1,
+        0.93,
+        0.9
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2003676011/"
+    },
+    {
+      "text": "But that winter was bitterly cold, and Londoners piled cheap coal onto their fires to stay warm.",
+      "image": "assets/images/archive/pennell-12020.jpg",
+      "crop": [
+        0.03,
+        0.02,
+        0.97,
+        0.88
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2007666938/"
+    },
+    {
+      "text": "Then, on Friday the fifth of December, a mass of cold, still air settled over the city like a lid.",
+      "image": "assets/images/archive/pennell-12013.jpg",
+      "crop": [
+        0.17,
+        0.11,
+        0.8,
+        0.83
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2007665852/",
+      "card": [
+        [
+          "FRIDAY",
+          70,
+          "#DCD2BE"
+        ],
+        [
+          "5 DECEMBER",
+          120,
+          "#FFFFFF"
+        ],
+        [
+          "1952",
+          160,
+          "#FFCD5A"
+        ]
+      ]
+    },
+    {
+      "text": "The smoke had nowhere to go.",
+      "image": "assets/images/archive/pennell-12013.jpg",
+      "crop": [
+        0.17,
+        0.11,
+        0.8,
+        0.83
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2007665852/"
+    },
+    {
+      "text": "The fog turned a sickly yellow-brown. It stank of rotten eggs.",
+      "image": "assets/images/archive/pennell-2003676459.jpg",
+      "crop": [
+        0.09,
+        0.06,
+        0.9,
+        0.94
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2003676459/"
+    },
+    {
+      "text": "Faces turned black with soot, like coal miners. Outside, you couldn't see your own feet.",
+      "image": "assets/images/archive/pennell-38043.jpg",
+      "crop": [
+        0.08,
+        0.04,
+        0.92,
+        0.92
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2003676049/"
+    },
+    {
+      "text": "Drivers stuck their heads out of their windows to find the road. Bus conductors walked in front of their buses with flashlights.",
+      "image": "assets/images/archive/pennell-12018.jpg",
+      "crop": [
+        0.35,
+        0.3,
+        0.97,
+        0.97
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2007665803/"
+    },
+    {
+      "text": "Cinemas closed, because nobody could see the screen. Thieves used the fog to snatch handbags and vanish.",
+      "image": "assets/images/archive/pennell-2002705956.jpg",
+      "crop": [
+        0.05,
+        0.4,
+        0.7,
+        0.87
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2002705956/"
+    },
+    {
+      "text": "And the fog crept under doors, into people's homes.",
+      "image": "assets/images/archive/pennell-06823.jpg",
+      "crop": [
+        0.15,
+        0.35,
+        0.85,
+        0.93
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2003673500/"
+    },
+    {
+      "text": "Then the deaths came. Ambulances took five times longer to reach the hospital.",
+      "image": "assets/images/archive/pennell-2003676572.jpg",
+      "crop": [
+        0.07,
+        0.08,
+        0.91,
+        0.88
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2003676572/"
+    },
+    {
+      "text": "Undertakers ran out of coffins. Florists ran out of flowers.",
+      "image": "assets/images/archive/pennell-06823.jpg",
+      "crop": [
+        0.08,
+        0.07,
+        0.92,
+        0.93
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2003673500/",
+      "card": [
+        [
+          "UNDERTAKERS RAN OUT",
+          72,
+          "#FFFFFF"
+        ],
+        [
+          "OF COFFINS",
+          110,
+          "#FF8C5A"
+        ],
+        [
+          "FLORISTS RAN OUT",
+          72,
+          "#FFFFFF"
+        ],
+        [
+          "OF FLOWERS",
+          110,
+          "#FF8C5A"
+        ]
+      ]
+    },
+    {
+      "text": "On the ninth of December, a wind from the west finally blew the fog out to sea.",
+      "image": "assets/images/archive/pennell-12020.jpg",
+      "crop": [
+        0.03,
+        0.3,
+        0.97,
+        0.88
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2007666938/"
+    },
+    {
+      "text": "The government counted about four thousand dead. Today, experts believe the real number may be as high as twelve thousand.",
+      "image": "assets/images/archive/pennell-12018.jpg",
+      "crop": [
+        0.03,
+        0.03,
+        0.97,
+        0.97
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2007665803/",
+      "card": [
+        [
+          "GOVERNMENT COUNT",
+          62,
+          "#DCD2BE"
+        ],
+        [
+          "4,000",
+          170,
+          "#FFFFFF"
+        ],
+        [
+          "EXPERTS TODAY",
+          62,
+          "#DCD2BE"
+        ],
+        [
+          "UP TO 12,000",
+          130,
+          "#FFCD5A"
+        ]
+      ]
+    },
+    {
+      "text": "At first, officials weren't even convinced the pollution was to blame.",
+      "image": "assets/images/archive/pennell-2003676572.jpg",
+      "crop": [
+        0.4,
+        0.08,
+        0.91,
+        0.88
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2003676572/"
+    },
+    {
+      "text": "It took four more years before Parliament passed the Clean Air Act of 1956, creating smoke-free zones across the city.",
+      "image": "assets/images/archive/pennell-2003676572.jpg",
+      "crop": [
+        0.07,
+        0.08,
+        0.91,
+        0.88
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2003676572/",
+      "card": [
+        [
+          "1956",
+          180,
+          "#FFCD5A"
+        ],
+        [
+          "CLEAN AIR ACT",
+          110,
+          "#FFFFFF"
+        ],
+        [
+          "smoke-free zones across London",
+          50,
+          "#DCD2BE"
+        ]
+      ]
+    },
+    {
+      "text": "But one mystery stayed unsolved for more than sixty years. Why was this fog so deadly?",
+      "image": "assets/images/archive/pennell-2003676011.jpg",
+      "crop": [
+        0.25,
+        0.2,
+        0.85,
+        0.75
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2003676011/"
+    },
+    {
+      "text": "In 2016, scientists finally found the answer. The coal smoke had reacted with the fog... and turned it into acid.",
+      "image": "assets/images/archive/pennell-12013.jpg",
+      "crop": [
+        0.17,
+        0.11,
+        0.8,
+        0.83
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2007665852/",
+      "card": [
+        [
+          "2016",
+          170,
+          "#FFCD5A"
+        ],
+        [
+          "THE FOG HAD",
+          100,
+          "#FFFFFF"
+        ],
+        [
+          "TURNED TO ACID",
+          110,
+          "#FF8C5A"
+        ]
+      ]
+    },
+    {
+      "text": "Every clean breath in London today was paid for by those five days.",
+      "image": "assets/images/archive/pennell-12028.jpg",
+      "crop": [
+        0.03,
+        0.08,
+        0.97,
+        0.95
+      ],
+      "visual": "Joseph Pennell, Library of Congress (no known restrictions): https://www.loc.gov/item/2007666776/"
+    }
   ]
 }
